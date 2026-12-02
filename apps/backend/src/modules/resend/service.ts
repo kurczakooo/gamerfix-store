@@ -10,6 +10,8 @@ import {
 import { CreateEmailOptions, Resend } from "resend";
 import { inquiryCreatedEmailHtml } from "./emails/inquiry-created-html";
 import { orderPlacedConfirmationEmailHtml } from "./emails/order-placed-confirmation-html";
+import { orderShippedEmailHtml } from "./emails/order-shipped-html";
+import { reviewRequestEmailHtml } from "./emails/review-request-html";
 
 type ResendOptions = {
   api_key: string;
@@ -29,11 +31,15 @@ type InjectedDependencies = {
 
 enum Templates {
   ORDER_PLACED = "order-placed",
+  ORDER_SHIPPED = "order-shipped",
+  REVIEW_REQUEST = "review-request",
   INQUIRY_CREATED = "inquiry-created",
 }
 
 const templates: { [key in Templates]?: (props: unknown) => string } = {
   [Templates.ORDER_PLACED]: orderPlacedConfirmationEmailHtml,
+  [Templates.ORDER_SHIPPED]: orderShippedEmailHtml,
+  [Templates.REVIEW_REQUEST]: reviewRequestEmailHtml,
   [Templates.INQUIRY_CREATED]: inquiryCreatedEmailHtml,
 };
 
@@ -84,9 +90,13 @@ class ResendNotificationProviderService extends AbstractNotificationProviderServ
     }
     switch (template) {
       case Templates.ORDER_PLACED:
-        return "Potwierdzenie zamówienie";
+        return "Potwierdzenie zamówienia | gamerfix.pl | Serwis | Sklep";
+      case Templates.ORDER_SHIPPED:
+        return "Zamówienie wysłane | gamerfix.pl | Serwis | Sklep";
+      case Templates.REVIEW_REQUEST:
+        return "Wystaw nam opinię | gamerfix.pl | Serwis | Sklep";
       case Templates.INQUIRY_CREATED:
-        return "Nowe zapytanie od klienta";
+        return "Nowe zapytanie od klienta | gamerfix.pl | Serwis | Sklep";
       default:
         return "Nowy Email";
     }
