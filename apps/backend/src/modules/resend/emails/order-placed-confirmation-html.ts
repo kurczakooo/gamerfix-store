@@ -133,13 +133,26 @@ const renderShippingToServiceText = (method: string | null | undefined) => {
   return "";
 };
 
-const getPaymentInfo = (order: Order) => {
+const getPaymentInfo = (order: Order, isShippingToParcelLocker: string) => {
   const providerId = order.payment_collections?.[0]?.payments?.[0]?.provider_id;
 
-  if (providerId === "pp_autopay_pobranie_autopay") {
+  if (
+    providerId === "pp_autopay_pobranie_autopay" &&
+    !isShippingToParcelLocker
+  ) {
     return {
       methodName: "Płatność za pobraniem",
       details: "Pieniądze należy przekazać kurierowi przy odbiorze paczki",
+    };
+  }
+  if (
+    providerId === "pp_autopay_pobranie_autopay" &&
+    isShippingToParcelLocker
+  ) {
+    return {
+      methodName: "Płatność za pobraniem",
+      details:
+        "Przy odbiorze paczki z paczkomatu, zapłać przez aplikację InPost",
     };
   }
   if (providerId === "pp_autopay_transfer_autopay") {
@@ -209,7 +222,7 @@ export const orderPlacedConfirmationEmailHtml = (props: unknown): string => {
     !!parcelLockerMetadata?.parcel_locker_name &&
     !!parcelLockerMetadata?.parcel_locker_code;
 
-  const paymentInfo = getPaymentInfo(order);
+  const paymentInfo = getPaymentInfo(order, isParcelLocker);
   const sentToServiceMethod = order.metadata?.sent_to_service_method;
   const shippingToServiceText =
     renderShippingToServiceText(sentToServiceMethod);

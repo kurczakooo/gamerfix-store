@@ -17,7 +17,7 @@ const RepairShopShippingMethod = ({ data }: DetailWidgetProps<AdminOrder>) => {
   return (
     <Container className="divide-y p-0">
       <div className="flex items-center justify-between px-6 py-4">
-        <Heading level="h2">Device shipment to the repair shop 📦 🛠️</Heading>
+        <Heading level="h2">Sposób wysyłki sprzętu do naprawy 📦 🛠️</Heading>
       </div>
       <div className="flex items-center justify-between px-6 py-4">
         <Text>{shippingMethodsMap[shippingMethod]}</Text>
