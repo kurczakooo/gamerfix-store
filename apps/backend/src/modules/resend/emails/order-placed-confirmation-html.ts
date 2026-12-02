@@ -1,7 +1,8 @@
 const COD_FEE_TITLE = "Opłata za pobranie";
-const SERVICE_COLLECTION_TITLE = "Usługi";
+export const SERVICE_COLLECTION_TITLE = "Usługi";
+export const PRODUCT_COLLECTION_TITLE = "Produkty";
 
-type OrderAddress = {
+export type OrderAddress = {
   first_name?: string | null;
   last_name?: string | null;
   company?: string | null;
@@ -13,7 +14,7 @@ type OrderAddress = {
   phone?: string | null;
 };
 
-type OrderItem = {
+export type OrderItem = {
   id: string;
   title: string;
   thumbnail?: string | null;
@@ -25,7 +26,7 @@ type OrderItem = {
   total: number;
 };
 
-type ShippingMethod = {
+export type ShippingMethod = {
   name: string;
   total: number;
 };
@@ -38,7 +39,7 @@ type PaymentCollection = {
   payments?: Payment[] | null;
 };
 
-type OrderMetadata = {
+export type OrderMetadata = {
   parcel_locker_code?: string | null;
   parcel_locker_name?: string | null;
   sent_to_service_method?: string | null;
@@ -64,7 +65,7 @@ type OrderConfirmationEmailProps = {
   storeUrl: string;
 };
 
-const escapeHtml = (value: string) =>
+export const escapeHtml = (value: string) =>
   value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -72,7 +73,7 @@ const escapeHtml = (value: string) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 
-const formatMoney = (amount: number) =>
+export const formatMoney = (amount: number) =>
   `${new Intl.NumberFormat("pl-PL", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -104,7 +105,7 @@ const renderIcons = (storeUrl: string) =>
     )
     .join("");
 
-const renderIconRow = (storeUrl: string) =>
+export const renderIconRow = (storeUrl: string) =>
   `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;"><tr>${renderIcons(storeUrl)}</tr></table>`;
 
 const renderItemRow = (item: OrderItem) => {
@@ -133,7 +134,7 @@ const renderShippingToServiceText = (method: string | null | undefined) => {
   return "";
 };
 
-const getPaymentInfo = (order: Order, isShippingToParcelLocker: string) => {
+const getPaymentInfo = (order: Order, isShippingToParcelLocker: boolean) => {
   const providerId = order.payment_collections?.[0]?.payments?.[0]?.provider_id;
 
   if (
