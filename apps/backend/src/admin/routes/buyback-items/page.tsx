@@ -19,66 +19,36 @@ import {
   toast,
   Divider,
 } from "@medusajs/ui";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { sdk } from "../../lib/sdk";
 import CreateBuybackItemModal, {
   type NewBuybackItem,
 } from "./components/create-buyback-item-modal";
 
-type BuybackItem = NewBuybackItem & {
+type BuybackItemOption = {
+  buy_price: number;
+};
+
+type BuybackItem = {
   id: string;
-  min_buy_price: number;
-  max_buy_price: number;
+  name: string;
+  description: string;
+  image_url: string;
+  active: boolean;
+  option: BuybackItemOption[];
 };
 
 type BuybackItemsResponse = {
-  items: BuybackItem[];
+  buyback_items: BuybackItem[];
   count: number;
   limit: number;
   offset: number;
 };
 
-const mockBuybackItems: BuybackItem[] = Array.from(
-  { length: 24 },
-  (_, index) => ({
-    id: `buyback-item-${index + 1}`,
-    name: `Buyback item ${index + 1}`,
-    description: `Example description for buyback item ${index + 1}.`,
-    image_url:
-      "https://zueytjilxyhrycvfxowr.supabase.co/storage/v1/object/public/gamerfix-files/1782845468-01KZK1KRJ7GG7FWKNNQK8VF0KW.webp",
-    active: true,
-    options: [],
-    min_buy_price: 100,
-    max_buy_price: 200,
-  }),
-);
-
-type CreateBuybackItemResponse = {
-  buyback_item: {
-    id: string;
-    image_url: string;
-  };
-};
-
-const listBuybackItems = async ({
-  items,
-  limit,
-  offset,
-}: {
-  items: BuybackItem[];
-  limit: number;
-  offset: number;
-}): Promise<BuybackItemsResponse> => ({
-  items: items.slice(offset, offset + limit),
-  count: items.length,
-  limit,
-  offset,
-});
-
 const BuybackItems = () => {
   const columnHelper = createDataTableColumnHelper<BuybackItem>();
-  const [items, setItems] = useState(mockBuybackItems);
+  const queryClient = useQueryClient();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
   const limit = 15;
@@ -93,38 +63,24 @@ const BuybackItems = () => {
 
   const { data, isLoading } = useQuery<BuybackItemsResponse>({
     queryFn: () =>
-      listBuybackItems({
-        items,
-        limit: pagination.pageSize,
-        offset,
+      sdk.client.fetch("/admin/buyback/buyback-item", {
+        query: {
+          limit: pagination.pageSize,
+          offset,
+        },
       }),
-    queryKey: ["buyback-items", items.length, pagination.pageSize, offset],
+    queryKey: ["buyback-items", pagination.pageSize, offset],
     refetchOnMount: "always",
   });
 
   const handleCreate = async (newItem: NewBuybackItem) => {
-    const response = await sdk.client.fetch<CreateBuybackItemResponse>(
-      "/admin/buyback",
-      {
-        method: "POST",
-        body: newItem,
-      },
-    );
+    await sdk.client.fetch("/admin/buyback", {
+      method: "POST",
+      body: newItem,
+    });
 
-    setItems((currentItems) => [
-      {
-        ...newItem,
-        ...response.buyback_item,
-        min_buy_price: Math.min(
-          ...newItem.options.map((option) => option.buy_price),
-        ),
-        max_buy_price: Math.max(
-          ...newItem.options.map((option) => option.buy_price),
-        ),
-      },
-      ...currentItems,
-    ]);
     setPagination((current) => ({ ...current, pageIndex: 0 }));
+    await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
   };
 
   const columns = [
@@ -148,13 +104,29 @@ const BuybackItems = () => {
         <div className="max-w-[640px] py-2 text-wrap">{getValue()}</div>
       ),
     }),
-    columnHelper.accessor("min_buy_price", {
+    columnHelper.display({
+      id: "min_buy_price",
       header: "Min Buy Price",
-      cell: ({ getValue }) => <div className="py-2">{getValue() + " zł"}</div>,
+      cell: ({ row }) => {
+        const prices = row.original.option.map((option) => option.buy_price);
+        const minPrice = Math.min(...prices);
+
+        return (
+          <div className="py-2">{prices.length ? `${minPrice} zł` : "—"}</div>
+        );
+      },
     }),
-    columnHelper.accessor("max_buy_price", {
+    columnHelper.display({
+      id: "max_buy_price",
       header: "Max Buy Price",
-      cell: ({ getValue }) => <div className="py-2">{getValue() + " zł"}</div>,
+      cell: ({ row }) => {
+        const prices = row.original.option.map((option) => option.buy_price);
+        const maxPrice = Math.max(...prices);
+
+        return (
+          <div className="py-2">{prices.length ? `${maxPrice} zł` : "—"}</div>
+        );
+      },
     }),
     columnHelper.accessor("active", {
       header: "Status",
@@ -181,9 +153,7 @@ const BuybackItems = () => {
 
             <DropdownMenu.Content align="center">
               <DropdownMenu.Item
-                onClick={() =>
-                  toast.info("Edit is not available for mock items yet.")
-                }
+                onClick={() => toast.info("Edit is not available yet.")}
               >
                 <PencilSquare className="mr-2" />
                 Edit
@@ -191,9 +161,7 @@ const BuybackItems = () => {
               <Divider />
               <DropdownMenu.Item
                 className="text-ui-fg-error"
-                onClick={() =>
-                  toast.info("Delete is not available for mock items yet.")
-                }
+                onClick={() => toast.info("Delete is not available yet.")}
               >
                 <Trash className="mr-2" />
                 Delete
@@ -207,7 +175,7 @@ const BuybackItems = () => {
 
   const table = useDataTable({
     columns,
-    data: data?.items || [],
+    data: data?.buyback_items || [],
     getRowId: (row) => row.id,
     rowCount: data?.count || 0,
     isLoading,
