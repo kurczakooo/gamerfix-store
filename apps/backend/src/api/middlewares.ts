@@ -11,11 +11,12 @@ import {
 } from "../api/admin/inquiries/validators";
 import { PatchTodo, PostCreateTodo } from "../api/admin/todo/validators";
 import { PatchNotes, PostCreateNotes } from "../api/admin/notes/validators";
-import { PostCreateBuybackItem } from "../api/admin/buyback/validators";
+import { PostCreateBuybackItem } from "./admin/buyback/buyback-item/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 
 export const GetInquiriesSchema = createFindParams();
 export const GetTodosSchema = createFindParams();
+export const GetBuybackItemsSchema = createFindParams();
 
 export default defineMiddlewares({
   routes: [
@@ -116,10 +117,29 @@ export default defineMiddlewares({
     // BUYBACK
 
     {
-      matcher: "/admin/buyback",
+      matcher: "/admin/buyback/buyback-item",
       method: "POST",
       bodyParser: { sizeLimit: "42mb" },
       middlewares: [validateAndTransformBody(PostCreateBuybackItem)],
+    },
+    {
+      matcher: "/admin/buyback/buyback-item",
+      method: "GET",
+      middlewares: [
+        validateAndTransformQuery(GetBuybackItemsSchema, {
+          defaults: [
+            "id",
+            "name",
+            "description",
+            "image_url",
+            "active",
+            "created_at",
+            "updated_at",
+            "option.*",
+          ],
+          isList: true,
+        }),
+      ],
     },
   ],
 });

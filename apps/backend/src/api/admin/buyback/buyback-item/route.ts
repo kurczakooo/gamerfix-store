@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { z } from "@medusajs/framework/zod";
 import { MedusaError, Modules } from "@medusajs/framework/utils";
-import { BUYBACK_MODULE } from "../../../modules/buyback";
-import BuybackModuleService from "../../../modules/buyback/service";
+import { BUYBACK_MODULE } from "../../../../modules/buyback";
+import BuybackModuleService from "../../../../modules/buyback/service";
 import { PostCreateBuybackItem } from "./validators";
 
 const MAX_IMAGE_SIZE_BYTES = 30 * 1024 * 1024;
@@ -101,4 +101,27 @@ export const POST = async (
     await Promise.allSettled(cleanupTasks);
     throw error;
   }
+};
+
+export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
+  const query = req.scope.resolve("query");
+
+  const { data: buybackItems, metadata: { count, take, skip } = {} } =
+    await query.graph({
+      entity: "buyback_item",
+      ...req.queryConfig,
+      pagination: {
+        ...req.queryConfig.pagination,
+        order: {
+          created_at: "DESC",
+        },
+      },
+    });
+
+  res.json({
+    buyback_items: buybackItems,
+    count,
+    limit: take,
+    offset: skip,
+  });
 };
