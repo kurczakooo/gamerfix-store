@@ -54,7 +54,7 @@ const createOptionDraft = (): BuybackOptionDraft => ({
 type CreateBuybackItemModalProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onCreate: (item: NewBuybackItem) => void;
+  onCreate: (item: NewBuybackItem) => Promise<void>;
 };
 
 const readImageAsDataUrl = (file: File) =>
@@ -71,6 +71,13 @@ const readImageAsDataUrl = (file: File) =>
       reject(new Error("Could not read the selected image."));
     reader.readAsDataURL(file);
   });
+
+const MAX_IMAGE_SIZE = 1_000_000;
+
+const formatFileSize = (size: number) =>
+  size < MAX_IMAGE_SIZE
+    ? `${(size / 1_000).toFixed(1)} KB`
+    : `${(size / MAX_IMAGE_SIZE).toFixed(2)} MB`;
 
 const CreateBuybackItemModal = ({
   open,
@@ -195,7 +202,7 @@ const CreateBuybackItemModal = ({
 
     try {
       const image_url = await readImageAsDataUrl(imageFile);
-      onCreate({
+      await onCreate({
         name: name.trim(),
         description: description.trim(),
         image_url,
@@ -319,7 +326,10 @@ const CreateBuybackItemModal = ({
                   >
                     <span className="text-ui-fg-subtle flex items-center gap-x-2">
                       <ArrowDownTray />
-                      <Text>Upload an image of the item</Text>
+                      <Text>
+                        Upload an image of the item, make sure it's less than
+                        1MB
+                      </Text>
                     </span>
                     <Text
                       size="small"
@@ -338,12 +348,27 @@ const CreateBuybackItemModal = ({
                     onChange={handleImageChange}
                     hidden
                   />
-                  {imagePreview && (
-                    <img
-                      src={imagePreview}
-                      alt="Selected buyback item"
-                      className="h-40 w-40 rounded-md border border-ui-border-base object-cover"
-                    />
+                  {imagePreview && imageFile && (
+                    <div className="flex items-center gap-3 rounded-lg border border-ui-border-base p-3">
+                      <img
+                        src={imagePreview}
+                        alt={imageFile.name}
+                        className="h-12 w-12 shrink-0 rounded-md object-cover"
+                      />
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <Text className="truncate">{imageFile.name}</Text>
+                        <Text
+                          size="small"
+                          className={
+                            imageFile.size > MAX_IMAGE_SIZE
+                              ? "text-ui-fg-error"
+                              : "text-ui-fg-subtle"
+                          }
+                        >
+                          {formatFileSize(imageFile.size)}
+                        </Text>
+                      </div>
+                    </div>
                   )}
                 </div>
 

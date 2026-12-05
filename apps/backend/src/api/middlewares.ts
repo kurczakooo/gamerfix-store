@@ -11,6 +11,7 @@ import {
 } from "../api/admin/inquiries/validators";
 import { PatchTodo, PostCreateTodo } from "../api/admin/todo/validators";
 import { PatchNotes, PostCreateNotes } from "../api/admin/notes/validators";
+import { PostCreateBuybackItem } from "../api/admin/buyback/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 
 export const GetInquiriesSchema = createFindParams();
@@ -18,11 +19,15 @@ export const GetTodosSchema = createFindParams();
 
 export default defineMiddlewares({
   routes: [
+    // CART FEE
     {
       matcher: "/store/cart-fee",
       method: "POST",
       middlewares: [validateAndTransformBody(PostAddFeeToCartBody)],
     },
+
+    // INQUIRIES
+
     {
       matcher: "/store/inquiries",
       method: "POST",
@@ -57,6 +62,9 @@ export default defineMiddlewares({
       method: "PATCH",
       middlewares: [validateAndTransformBody(PatchHandledInquiry)],
     },
+
+    // TODO
+
     {
       matcher: "/admin/todo",
       method: "GET",
@@ -91,6 +99,9 @@ export default defineMiddlewares({
       method: "PATCH",
       middlewares: [validateAndTransformBody(PatchTodo)],
     },
+
+    // NOTES
+
     {
       matcher: "/admin/notes",
       method: "POST",
@@ -100,6 +111,15 @@ export default defineMiddlewares({
       matcher: "/admin/notes/:id",
       method: "PATCH",
       middlewares: [validateAndTransformBody(PatchNotes)],
+    },
+
+    // BUYBACK
+
+    {
+      matcher: "/admin/buyback",
+      method: "POST",
+      bodyParser: { sizeLimit: "42mb" },
+      middlewares: [validateAndTransformBody(PostCreateBuybackItem)],
     },
   ],
 });
