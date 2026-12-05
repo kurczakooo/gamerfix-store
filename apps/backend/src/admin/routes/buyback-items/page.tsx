@@ -21,6 +21,7 @@ import {
 } from "@medusajs/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
+import { sdk } from "../../lib/sdk";
 import CreateBuybackItemModal, {
   type NewBuybackItem,
 } from "./components/create-buyback-item-modal";
@@ -52,6 +53,13 @@ const mockBuybackItems: BuybackItem[] = Array.from(
     max_buy_price: 200,
   }),
 );
+
+type CreateBuybackItemResponse = {
+  buyback_item: {
+    id: string;
+    image_url: string;
+  };
+};
 
 const listBuybackItems = async ({
   items,
@@ -94,11 +102,19 @@ const BuybackItems = () => {
     refetchOnMount: "always",
   });
 
-  const handleCreate = (newItem: NewBuybackItem) => {
+  const handleCreate = async (newItem: NewBuybackItem) => {
+    const response = await sdk.client.fetch<CreateBuybackItemResponse>(
+      "/admin/buyback",
+      {
+        method: "POST",
+        body: newItem,
+      },
+    );
+
     setItems((currentItems) => [
       {
         ...newItem,
-        id: `buyback-item-${Date.now()}`,
+        ...response.buyback_item,
         min_buy_price: Math.min(
           ...newItem.options.map((option) => option.buy_price),
         ),
