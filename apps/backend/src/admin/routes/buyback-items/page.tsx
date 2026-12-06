@@ -25,19 +25,11 @@ import { sdk } from "../../lib/sdk";
 import CreateBuybackItemModal, {
   type NewBuybackItem,
 } from "./components/create-buyback-item-modal";
+import EditBuybackItemModal, {
+  type BuybackItemDetails,
+} from "./components/edit-buyback-item-modal";
 
-type BuybackItemOption = {
-  buy_price: number;
-};
-
-type BuybackItem = {
-  id: string;
-  name: string;
-  description: string;
-  image_url: string;
-  active: boolean;
-  option: BuybackItemOption[];
-};
+type BuybackItem = BuybackItemDetails;
 
 type BuybackItemsResponse = {
   buyback_items: BuybackItem[];
@@ -50,6 +42,8 @@ const BuybackItems = () => {
   const columnHelper = createDataTableColumnHelper<BuybackItem>();
   const queryClient = useQueryClient();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<BuybackItem | null>(null);
   const [search, setSearch] = useState("");
 
   const limit = 15;
@@ -196,7 +190,10 @@ const BuybackItems = () => {
 
             <DropdownMenu.Content align="center">
               <DropdownMenu.Item
-                onClick={() => toast.info("Edit is not available yet.")}
+                onClick={() => {
+                  setSelectedItem(row.original);
+                  setIsEditOpen(true);
+                }}
               >
                 <PencilSquare className="mr-2" />
                 Edit
@@ -262,6 +259,11 @@ const BuybackItems = () => {
         open={isCreateOpen}
         onOpenChange={setIsCreateOpen}
         onCreate={handleCreate}
+      />
+      <EditBuybackItemModal
+        open={isEditOpen}
+        onOpenChange={setIsEditOpen}
+        item={selectedItem}
       />
     </Container>
   );
