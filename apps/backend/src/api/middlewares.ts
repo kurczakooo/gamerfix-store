@@ -123,6 +123,11 @@ export default defineMiddlewares({
       middlewares: [validateAndTransformBody(PostCreateBuybackItem)],
     },
     {
+      matcher: "/admin/buyback/buyback-item/:id",
+      method: "DELETE",
+      middlewares: [],
+    },
+    {
       matcher: "/admin/buyback/buyback-item",
       method: "GET",
       middlewares: [

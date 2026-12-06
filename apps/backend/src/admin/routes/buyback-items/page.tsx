@@ -74,13 +74,50 @@ const BuybackItems = () => {
   });
 
   const handleCreate = async (newItem: NewBuybackItem) => {
-    await sdk.client.fetch("/admin/buyback", {
+    await sdk.client.fetch("/admin/buyback/buyback-item", {
       method: "POST",
       body: newItem,
     });
 
     setPagination((current) => ({ ...current, pageIndex: 0 }));
     await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
+  };
+
+  const handleDelete = async (item: BuybackItem) => {
+    const confirmed = window.confirm(
+      `Delete "${item.name}" and all its options? This action cannot be undone.`,
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      await sdk.client.fetch(
+        `/admin/buyback/buyback-item/${encodeURIComponent(item.id)}`,
+        { method: "DELETE" },
+      );
+
+      toast.success("Buyback item deleted", {
+        description: `${item.name} and its options were deleted.`,
+      });
+
+      if (data?.buyback_items.length === 1 && pagination.pageIndex > 0) {
+        setPagination((current) => ({
+          ...current,
+          pageIndex: current.pageIndex - 1,
+        }));
+      }
+
+      await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
+    } catch (error) {
+      toast.error("Failed to delete buyback item", {
+        description:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong while deleting the item.",
+      });
+    }
   };
 
   const columns = [
@@ -142,7 +179,7 @@ const BuybackItems = () => {
     }),
     columnHelper.display({
       id: "actions",
-      cell: () => (
+      cell: ({ row }) => (
         <div className="flex justify-end">
           <DropdownMenu>
             <DropdownMenu.Trigger asChild>
@@ -161,7 +198,7 @@ const BuybackItems = () => {
               <Divider />
               <DropdownMenu.Item
                 className="text-ui-fg-error"
-                onClick={() => toast.info("Delete is not available yet.")}
+                onClick={() => handleDelete(row.original)}
               >
                 <Trash className="mr-2" />
                 Delete
