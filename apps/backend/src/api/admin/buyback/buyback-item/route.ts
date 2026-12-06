@@ -1,9 +1,9 @@
-import { randomUUID } from "node:crypto";
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { z } from "@medusajs/framework/zod";
 import { MedusaError, Modules } from "@medusajs/framework/utils";
 import { BUYBACK_MODULE } from "../../../../modules/buyback";
 import BuybackModuleService from "../../../../modules/buyback/service";
+import { createBuybackImageFilename } from "./image-utils";
 import { PostCreateBuybackItem } from "./validators";
 
 const MAX_IMAGE_SIZE_BYTES = 30 * 1024 * 1024;
@@ -16,15 +16,6 @@ const imageExtensions = {
   "image/heic": "heic",
   "image/svg+xml": "svg",
 } as const;
-
-const slugify = (value: string) =>
-  value
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 100) || "item";
 
 type CreateBuybackItemInput = z.infer<typeof PostCreateBuybackItem>;
 
@@ -55,8 +46,7 @@ export const POST = async (
   }
 
   const extension = imageExtensions[mimeType as keyof typeof imageExtensions];
-  const timestamp = new Date().toISOString().replace(/\D/g, "");
-  const filename = `buyback-${slugify(itemData.name)}-${timestamp}-${randomUUID()}.${extension}`;
+  const filename = createBuybackImageFilename(itemData.name, extension);
   const fileModuleService = req.scope.resolve(Modules.FILE);
   const uploadedFile = await fileModuleService.createFiles({
     filename,

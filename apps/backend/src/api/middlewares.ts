@@ -11,7 +11,10 @@ import {
 } from "../api/admin/inquiries/validators";
 import { PatchTodo, PostCreateTodo } from "../api/admin/todo/validators";
 import { PatchNotes, PostCreateNotes } from "../api/admin/notes/validators";
-import { PostCreateBuybackItem } from "./admin/buyback/buyback-item/validators";
+import {
+  PatchBuybackItem,
+  PostCreateBuybackItem,
+} from "./admin/buyback/buyback-item/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 
 export const GetInquiriesSchema = createFindParams();
@@ -126,6 +129,12 @@ export default defineMiddlewares({
       matcher: "/admin/buyback/buyback-item/:id",
       method: "DELETE",
       middlewares: [],
+    },
+    {
+      matcher: "/admin/buyback/buyback-item/:id",
+      method: "PATCH",
+      bodyParser: { sizeLimit: "42mb" },
+      middlewares: [validateAndTransformBody(PatchBuybackItem)],
     },
     {
       matcher: "/admin/buyback/buyback-item",

@@ -83,6 +83,15 @@ const BuybackItems = () => {
     await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
   };
 
+  const handleUpdate = async (item: Omit<BuybackItem, "option">) => {
+    await sdk.client.fetch(
+      `/admin/buyback/buyback-item/${encodeURIComponent(item.id)}`,
+      { method: "PATCH", body: item },
+    );
+
+    await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
+  };
+
   const handleDelete = async (item: BuybackItem) => {
     const confirmed = window.confirm(
       `Delete "${item.name}" and all its options? This action cannot be undone.`,
@@ -264,6 +273,7 @@ const BuybackItems = () => {
         open={isEditOpen}
         onOpenChange={setIsEditOpen}
         item={selectedItem}
+        onSave={handleUpdate}
       />
     </Container>
   );

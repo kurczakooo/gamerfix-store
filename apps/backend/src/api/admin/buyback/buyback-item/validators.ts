@@ -25,3 +25,15 @@ export const PostCreateBuybackItem = z.object({
     )
     .min(1, "At least one buyback item option is required"),
 });
+
+export const PatchBuybackItem = z.object({
+  id: z.string().trim().min(1),
+  name: z.string().trim().min(1).max(512),
+  description: z.string().trim().min(1).max(8192),
+  image_url: z
+    .string()
+    .trim()
+    .min(1)
+    .max(42 * 1024 * 1024),
+  active: z.boolean(),
+});
