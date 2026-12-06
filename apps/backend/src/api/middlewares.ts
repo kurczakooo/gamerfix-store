@@ -146,5 +146,10 @@ export default defineMiddlewares({
         }),
       ],
     },
+    {
+      matcher: "/admin/buyback/buyback-item/search",
+      method: "GET",
+      middlewares: [],
+    },
   ],
 });

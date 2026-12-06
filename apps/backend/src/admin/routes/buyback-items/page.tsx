@@ -50,6 +50,7 @@ const BuybackItems = () => {
   const columnHelper = createDataTableColumnHelper<BuybackItem>();
   const queryClient = useQueryClient();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [search, setSearch] = useState("");
 
   const limit = 15;
   const [pagination, setPagination] = useState<DataTablePaginationState>({
@@ -62,14 +63,19 @@ const BuybackItems = () => {
   }, [pagination.pageIndex, pagination.pageSize]);
 
   const { data, isLoading } = useQuery<BuybackItemsResponse>({
-    queryFn: () =>
-      sdk.client.fetch("/admin/buyback/buyback-item", {
-        query: {
-          limit: pagination.pageSize,
-          offset,
-        },
-      }),
-    queryKey: ["buyback-items", pagination.pageSize, offset],
+    queryFn: () => {
+      const query = {
+        limit: pagination.pageSize,
+        offset,
+      };
+
+      return search.trim()
+        ? sdk.client.fetch("/admin/buyback/buyback-item/search", {
+            query: { ...query, q: search.trim() },
+          })
+        : sdk.client.fetch("/admin/buyback/buyback-item", { query });
+    },
+    queryKey: ["buyback-items", search.trim(), pagination.pageSize, offset],
     refetchOnMount: "always",
   });
 
@@ -242,6 +248,11 @@ const BuybackItems = () => {
             aria-label="Search buyback items"
             className="w-full md:w-72"
             placeholder="Search"
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPagination((current) => ({ ...current, pageIndex: 0 }));
+            }}
           />
         </div>
         <DataTable.Table />
