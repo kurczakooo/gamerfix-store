@@ -15,6 +15,7 @@ import {
   PatchBuybackItem,
   PostCreateBuybackItem,
 } from "./admin/buyback/buyback-item/validators";
+import { PostCreateBuybackItemOption } from "./admin/buyback/buyback-item-options/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 
 export const GetInquiriesSchema = createFindParams();
@@ -135,6 +136,16 @@ export default defineMiddlewares({
       method: "PATCH",
       bodyParser: { sizeLimit: "42mb" },
       middlewares: [validateAndTransformBody(PatchBuybackItem)],
+    },
+    {
+      matcher: "/admin/buyback/buyback-item-options",
+      method: "POST",
+      middlewares: [validateAndTransformBody(PostCreateBuybackItemOption)],
+    },
+    {
+      matcher: "/admin/buyback/buyback-item-options/:id",
+      method: "DELETE",
+      middlewares: [],
     },
     {
       matcher: "/admin/buyback/buyback-item",

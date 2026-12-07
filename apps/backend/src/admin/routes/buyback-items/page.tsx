@@ -27,9 +27,11 @@ import CreateBuybackItemModal, {
 } from "./components/create-buyback-item-modal";
 import EditBuybackItemModal, {
   type BuybackItemDetails,
+  type BuybackItemOptionDraft,
 } from "./components/edit-buyback-item-modal";
 
 type BuybackItem = BuybackItemDetails;
+type BuybackItemOption = BuybackItem["option"][number];
 
 type BuybackItemsResponse = {
   buyback_items: BuybackItem[];
@@ -89,6 +91,42 @@ const BuybackItems = () => {
       { method: "PATCH", body: item },
     );
 
+    await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
+  };
+
+  const handleCreateOption = async (option: BuybackItemOptionDraft) => {
+    const response = await sdk.client.fetch<{
+      buyback_item_option: BuybackItemOption;
+    }>("/admin/buyback/buyback-item-options", {
+      method: "POST",
+      body: option,
+    });
+
+    setSelectedItem((current) =>
+      current?.id === option.buyback_item_id
+        ? {
+            ...current,
+            option: [...current.option, response.buyback_item_option],
+          }
+        : current,
+    );
+    await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
+  };
+
+  const handleDeleteOption = async (optionId: string) => {
+    await sdk.client.fetch(
+      `/admin/buyback/buyback-item-options/${encodeURIComponent(optionId)}`,
+      { method: "DELETE" },
+    );
+
+    setSelectedItem((current) =>
+      current
+        ? {
+            ...current,
+            option: current.option.filter((option) => option.id !== optionId),
+          }
+        : current,
+    );
     await queryClient.invalidateQueries({ queryKey: ["buyback-items"] });
   };
 
@@ -274,6 +312,8 @@ const BuybackItems = () => {
         onOpenChange={setIsEditOpen}
         item={selectedItem}
         onSave={handleUpdate}
+        onCreateOption={handleCreateOption}
+        onDeleteOption={handleDeleteOption}
       />
     </Container>
   );
