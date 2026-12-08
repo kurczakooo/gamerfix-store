@@ -77,6 +77,9 @@ module.exports = defineConfig({
       resolve: "./src/modules/notes",
     },
     {
+      resolve: "./src/modules/buyback",
+    },
+    {
       resolve: "@medusajs/medusa/payment",
       options: {
         providers: [

@@ -2,11 +2,7 @@ import {
   SERVICE_COLLECTION_TITLE,
   PRODUCT_COLLECTION_TITLE,
 } from "./order-placed-confirmation-html";
-import {
-  escapeHtml,
-  renderIconRow,
-  formatMoney,
-} from "./order-placed-confirmation-html";
+import { escapeHtml, renderIconRow } from "./order-placed-confirmation-html";
 import type {
   OrderMetadata,
   OrderItem,
@@ -143,7 +139,7 @@ export const orderShippedEmailHtml = (props: unknown): string => {
                     </td>
                     <td width="33.33%" valign="top" style="width:33.33%; color:#6b7280; font-size:14px; line-height:21px; overflow-wrap:break-word; word-wrap:break-word;">
                       <strong style="display:block; margin-bottom:4px; color:#1f2937; font-size:15px;">Metoda dostawy</strong>
-                      ${shippingMethod ? `${escapeHtml(shippingMethod.name)} (${formatMoney(shippingMethod.total)})` : ""}<br />
+                      ${shippingMethod ? `${escapeHtml(shippingMethod.name)}` : ""}<br />
                       ${isParcelLocker ? `Paczkomat: ${escapeHtml(parcelLockerMetadata!.parcel_locker_name!)}<br />` : ""}
                       ${isParcelLocker ? `Kod paczkomatu: ${escapeHtml(parcelLockerMetadata!.parcel_locker_code!)}` : ""}
                     </td>
