@@ -1,7 +1,6 @@
 import {
   Button,
   Checkbox,
-  Divider,
   Drawer,
   FocusModal,
   Input,
@@ -284,119 +283,119 @@ const EditBuybackItemModal = ({
             {item && (
               <div
                 key={item.id}
-                className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-6"
+                className="flex min-h-0 w-full flex-1 gap-6 px-6 py-6"
               >
-                <div className="flex flex-col space-y-2">
-                  <Label
-                    htmlFor="edit-buyback-item-name"
-                    size="small"
-                    weight="plus"
-                  >
-                    Title
-                  </Label>
-                  <Input
-                    id="edit-buyback-item-name"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    required
-                    maxLength={512}
-                    placeholder="Winter jacket"
-                  />
-                </div>
-
-                <div className="flex flex-col space-y-2">
-                  <Label
-                    htmlFor="edit-buyback-item-description"
-                    size="small"
-                    weight="plus"
-                  >
-                    Description
-                  </Label>
-                  <Textarea
-                    id="edit-buyback-item-description"
-                    value={description}
-                    onChange={(event) => setDescription(event.target.value)}
-                    required
-                    maxLength={8192}
-                    rows={6}
-                    placeholder="A warm and cozy jacket"
-                  />
-                </div>
-
-                <div className="flex flex-col space-y-2">
-                  <Label size="small" weight="plus">
-                    Media
-                  </Label>
-                  <button
-                    type="button"
-                    onClick={() => imageInputRef.current?.click()}
-                    onDragOver={(event) => event.preventDefault()}
-                    onDragEnter={(event) => {
-                      event.preventDefault();
-                      setIsDragOver(true);
-                    }}
-                    onDragLeave={(event) => {
-                      if (
-                        event.relatedTarget instanceof Node &&
-                        event.currentTarget.contains(event.relatedTarget)
-                      ) {
-                        return;
-                      }
-
-                      setIsDragOver(false);
-                    }}
-                    onDrop={handleImageDrop}
-                    className={clx(
-                      "bg-ui-bg-component border-ui-border-strong transition-fg group flex w-full flex-col items-center gap-y-2 rounded-lg border border-dashed p-8",
-                      "hover:border-ui-border-interactive focus:border-ui-border-interactive",
-                      "focus:shadow-borders-focus outline-none focus:border-solid",
-                      { "!border-ui-border-interactive": isDragOver },
-                    )}
-                  >
-                    <span className="text-ui-fg-subtle flex items-center gap-x-2">
-                      <ArrowDownTray />
-                      <Text>Upload an image of the item, less than 1 MB</Text>
-                    </span>
-                    <Text
+                <section className="flex min-h-0 flex-1 flex-col gap-4">
+                  <div className="flex flex-col space-y-2">
+                    <Label
+                      htmlFor="edit-buyback-item-name"
                       size="small"
-                      leading="compact"
-                      className="text-ui-fg-muted"
+                      weight="plus"
                     >
-                      Drag and drop an image here or click to upload.
-                    </Text>
-                  </button>
-                  <input
-                    id="edit-buyback-item-image"
-                    ref={imageInputRef}
-                    type="file"
-                    accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/svg+xml"
-                    onChange={handleImageChange}
-                    hidden
-                  />
-                  {hasImage && item && (
-                    <div className="flex items-center gap-3 rounded-lg border border-ui-border-base p-3">
-                      <img
-                        src={imagePreview || item.image_url}
-                        alt={imageFile?.name ?? item.name}
-                        className="h-12 w-12 shrink-0 rounded-md object-cover"
-                      />
-                      <Text className="truncate">
-                        {imageFile?.name ?? "Current image"}
+                      Title
+                    </Label>
+                    <Input
+                      id="edit-buyback-item-name"
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                      required
+                      maxLength={512}
+                      placeholder="Winter jacket"
+                    />
+                  </div>
+
+                  <div className="flex flex-col space-y-2">
+                    <Label
+                      htmlFor="edit-buyback-item-description"
+                      size="small"
+                      weight="plus"
+                    >
+                      Description
+                    </Label>
+                    <Textarea
+                      id="edit-buyback-item-description"
+                      value={description}
+                      onChange={(event) => setDescription(event.target.value)}
+                      required
+                      maxLength={8192}
+                      rows={12}
+                      placeholder="A warm and cozy jacket"
+                    />
+                  </div>
+
+                  <div className="flex flex-col space-y-2">
+                    <Label size="small" weight="plus">
+                      Media
+                    </Label>
+                    <button
+                      type="button"
+                      onClick={() => imageInputRef.current?.click()}
+                      onDragOver={(event) => event.preventDefault()}
+                      onDragEnter={(event) => {
+                        event.preventDefault();
+                        setIsDragOver(true);
+                      }}
+                      onDragLeave={(event) => {
+                        if (
+                          event.relatedTarget instanceof Node &&
+                          event.currentTarget.contains(event.relatedTarget)
+                        ) {
+                          return;
+                        }
+
+                        setIsDragOver(false);
+                      }}
+                      onDrop={handleImageDrop}
+                      className={clx(
+                        "bg-ui-bg-component border-ui-border-strong transition-fg group flex w-full flex-col items-center gap-y-2 rounded-lg border border-dashed p-8",
+                        "hover:border-ui-border-interactive focus:border-ui-border-interactive",
+                        "focus:shadow-borders-focus outline-none focus:border-solid",
+                        { "!border-ui-border-interactive": isDragOver },
+                      )}
+                    >
+                      <span className="text-ui-fg-subtle flex items-center gap-x-2">
+                        <ArrowDownTray />
+                        <Text>Upload an image of the item, less than 1 MB</Text>
+                      </span>
+                      <Text
+                        size="small"
+                        leading="compact"
+                        className="text-ui-fg-muted"
+                      >
+                        Drag and drop an image here or click to upload.
                       </Text>
-                    </div>
-                  )}
-                </div>
+                    </button>
+                    <input
+                      id="edit-buyback-item-image"
+                      ref={imageInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/svg+xml"
+                      onChange={handleImageChange}
+                      hidden
+                    />
+                    {hasImage && item && (
+                      <div className="flex items-center gap-3 rounded-lg border border-ui-border-base p-3">
+                        <img
+                          src={imagePreview || item.image_url}
+                          alt={imageFile?.name ?? item.name}
+                          className="h-12 w-12 shrink-0 rounded-md object-cover"
+                        />
+                        <Text className="truncate">
+                          {imageFile?.name ?? "Current image"}
+                        </Text>
+                      </div>
+                    )}
+                  </div>
 
-                <div className="flex items-center gap-3">
-                  <Checkbox
-                    id="edit-buyback-item-active"
-                    checked={active}
-                    onCheckedChange={(checked) => setActive(checked === true)}
-                  />
-                  <Label htmlFor="edit-buyback-item-active">Active</Label>
-                </div>
-
-                <Divider />
+                  <div className="flex items-center gap-3">
+                    <Checkbox
+                      id="edit-buyback-item-active"
+                      checked={active}
+                      onCheckedChange={(checked) => setActive(checked === true)}
+                    />
+                    <Label htmlFor="edit-buyback-item-active">Active</Label>
+                  </div>
+                </section>
 
                 <section className="flex min-h-0 flex-1 flex-col gap-4">
                   <Text weight="plus">Item options</Text>
@@ -422,9 +421,10 @@ const EditBuybackItemModal = ({
                           >
                             Description
                           </Label>
-                          <Input
+                          <Textarea
                             id={`edit-option-description-${option.id}`}
                             defaultValue={option.description}
+                            rows={6}
                             disabled
                           />
                         </div>
