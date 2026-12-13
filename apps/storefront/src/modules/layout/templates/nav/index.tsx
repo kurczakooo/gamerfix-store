@@ -70,6 +70,15 @@ export default async function Nav() {
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
+                href="/buyback"
+                data-testid="nav-buyback-link"
+              >
+                Sprzedaj
+              </LocalizedClientLink>
+            </div>
+            <div className="hidden small:flex items-center gap-x-6 h-full">
+              <LocalizedClientLink
+                className="hover:text-ui-fg-base"
                 href="/contact"
                 data-testid="nav-contact-link"
               >

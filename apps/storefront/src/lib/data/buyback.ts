@@ -1,0 +1,106 @@
+"use server"
+
+import { sdk } from "@lib/config"
+import { getAuthHeaders, getCacheOptions } from "./cookies"
+
+export type StoreBuybackOption = {
+  id: string
+  name: string
+  description: string
+  buy_price: number
+  active: boolean
+}
+
+export type StoreBuybackItem = {
+  id: string
+  name: string
+  description: string
+  image_url: string
+  active: boolean
+  option: StoreBuybackOption[]
+}
+
+type BuybackListQueryParams = {
+  limit?: number
+  q?: string
+}
+
+type BuybackItemsResponse = {
+  buyback_items: StoreBuybackItem[]
+  count: number
+  limit: number
+  offset: number
+}
+
+export const listBuybackItems = async ({
+  pageParam = 1,
+  queryParams,
+}: {
+  pageParam?: number
+  queryParams?: BuybackListQueryParams
+}): Promise<{
+  response: { buyback_items: StoreBuybackItem[]; count: number }
+  nextPage: number | null
+  queryParams?: BuybackListQueryParams
+}> => {
+  const limit = Math.min(Math.max(Math.trunc(queryParams?.limit ?? 12), 1), 100)
+  const page = Math.max(Math.trunc(pageParam), 1)
+  const offset = (page - 1) * limit
+
+  const response = await sdk.client.fetch<BuybackItemsResponse>(
+    "/store/buyback",
+    {
+      method: "GET",
+      query: { limit, offset },
+      headers: await getAuthHeaders(),
+      next: await getCacheOptions("buyback"),
+      cache: "no-store",
+    }
+  )
+
+  return {
+    response: {
+      buyback_items: response.buyback_items,
+      count: response.count,
+    },
+    nextPage: response.count > offset + limit ? page + 1 : null,
+    queryParams,
+  }
+}
+
+export const listBuybackItemsWithSearch = async ({
+  pageParam = 1,
+  queryParams,
+}: {
+  pageParam?: number
+  queryParams?: BuybackListQueryParams
+}): Promise<{
+  response: { buyback_items: StoreBuybackItem[]; count: number }
+  nextPage: number | null
+  queryParams?: BuybackListQueryParams
+}> => {
+  const limit = Math.min(Math.max(Math.trunc(queryParams?.limit ?? 12), 1), 100)
+  const page = Math.max(Math.trunc(pageParam), 1)
+  const offset = (page - 1) * limit
+  const search = queryParams?.q?.trim() ?? ""
+
+  const response = await sdk.client.fetch<BuybackItemsResponse>(
+    "/store/buyback/search",
+    {
+      method: "GET",
+      query: { q: search, limit, offset },
+      headers: await getAuthHeaders(),
+      next: await getCacheOptions("buyback"),
+      cache: "no-store",
+    }
+  )
+
+  return {
+    response: {
+      buyback_items: response.buyback_items,
+      count: response.count,
+    },
+    nextPage: response.count > offset + limit ? page + 1 : null,
+    queryParams,
+  }
+}

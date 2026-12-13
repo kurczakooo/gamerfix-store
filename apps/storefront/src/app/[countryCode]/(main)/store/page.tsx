@@ -10,7 +10,7 @@ import { getCollectionByHandle } from "@lib/data/collections"
 export const metadata: Metadata = {
   title: "Sklep | Konsole, Pady, Gry, Akcesoria, Sprzęt | Gamer Fix",
   description:
-    "Sklep Gamer Fix - konsole PlayStation, Xbox i Nintendo, pady i kontrolery DualSense, DualShock, Xbox oraz Joy-Con. Kup także gry, akcesoria i sprzęt elektroniczny.",
+    "Sklep Gamer Fix - konsole PlayStation, Xbox i Nintendo, kontrolery DualSense, DualShock, Xbox oraz Joy-Con. Kup także gry, akcesoria i sprzęt elektroniczny.",
 }
 
 type StorePageSearchParams = Record<string, string | string[] | undefined> & {
