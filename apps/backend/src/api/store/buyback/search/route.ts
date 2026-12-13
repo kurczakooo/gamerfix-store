@@ -31,6 +31,7 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
       fields: [
         "id",
         "name",
+        "handle",
         "description",
         "image_url",
         "active",

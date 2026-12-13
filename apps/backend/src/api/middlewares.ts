@@ -155,6 +155,7 @@ export default defineMiddlewares({
           defaults: [
             "id",
             "name",
+            "handle",
             "description",
             "image_url",
             "active",
@@ -179,6 +180,7 @@ export default defineMiddlewares({
           defaults: [
             "id",
             "name",
+            "handle",
             "description",
             "image_url",
             "active",

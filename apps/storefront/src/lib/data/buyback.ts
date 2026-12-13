@@ -14,6 +14,7 @@ export type StoreBuybackOption = {
 export type StoreBuybackItem = {
   id: string
   name: string
+  handle: string
   description: string
   image_url: string
   active: boolean
