@@ -5,6 +5,7 @@ export const BuybackItem = model
   .define("buyback_item", {
     id: model.id().primaryKey(),
     name: model.text().searchable(),
+    handle: model.text().searchable(),
     description: model.text().searchable(),
     image_url: model.text().searchable(),
     active: model.boolean().default(true),

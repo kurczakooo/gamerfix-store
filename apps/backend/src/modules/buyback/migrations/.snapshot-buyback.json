@@ -38,6 +38,22 @@
           "enumItems": [],
           "mappedType": "text"
         },
+        "handle": {
+          "name": "handle",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": "'test'",
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
         "description": {
           "name": "description",
           "type": "text",

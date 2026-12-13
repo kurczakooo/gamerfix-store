@@ -9,6 +9,8 @@ const slugify = (value: string) =>
     .replace(/^-|-$/g, "")
     .slice(0, 100) || "item";
 
+export const createBuybackItemHandle = (name: string) => `${slugify(name)}`;
+
 export const createBuybackImageFilename = (name: string, extension: string) =>
   `buyback-${slugify(name)}-${new Date().toISOString().replace(/\D/g, "")}-${randomUUID()}.${extension}`;
 
