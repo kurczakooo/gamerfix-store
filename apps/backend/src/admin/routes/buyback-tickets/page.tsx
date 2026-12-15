@@ -87,18 +87,18 @@ const BuybackTickets = () => {
   //   }
   // };
 
-  // const handleHandledChange = async (id: string, handled: boolean) => {
-  //   await sdk.client.fetch(`/admin/inquiries/${id}`, {
-  //     method: "PATCH",
-  //     body: {
-  //       handled,
-  //     },
-  //   });
+  const handleClosedChange = async (id: string, closed: boolean) => {
+    await sdk.client.fetch(`/admin/buyback/buyback-tickets/${id}`, {
+      method: "PATCH",
+      body: {
+        closed,
+      },
+    });
 
-  //   queryClient.invalidateQueries({
-  //     queryKey: ["inquiries"],
-  //   });
-  // };
+    queryClient.invalidateQueries({
+      queryKey: ["buyback-tickets"],
+    });
+  };
 
   const columns = [
     columnHelper.accessor("created_at", {
@@ -134,7 +134,9 @@ const BuybackTickets = () => {
       cell: ({ row, getValue }) => (
         <Checkbox
           checked={getValue()}
-          // onCheckedChange={checked => handleHandledChange(row.original.id, !!checked)}
+          onCheckedChange={(checked) =>
+            handleClosedChange(row.original.id, !!checked)
+          }
         />
       ),
     }),

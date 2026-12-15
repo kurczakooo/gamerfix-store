@@ -16,7 +16,10 @@ import {
   PostCreateBuybackItem,
 } from "./admin/buyback/buyback-item/validators";
 import { PostCreateBuybackItemOption } from "./admin/buyback/buyback-item-options/validators";
-import { PostCreateBuybackTicket } from "./admin/buyback/buyback-tickets/validators";
+import {
+  PatchClosedBuybackTicket,
+  PostCreateBuybackTicket,
+} from "./admin/buyback/buyback-tickets/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 
 export const GetInquiriesSchema = createFindParams();
@@ -196,6 +199,11 @@ export default defineMiddlewares({
           isList: true,
         }),
       ],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets/:id",
+      method: "PATCH",
+      middlewares: [validateAndTransformBody(PatchClosedBuybackTicket)],
     },
     {
       matcher: "/store/buyback",
