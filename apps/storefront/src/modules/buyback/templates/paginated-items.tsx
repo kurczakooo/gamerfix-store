@@ -2,7 +2,6 @@ import { listBuybackItems, listBuybackItemsWithSearch } from "@lib/data/buyback"
 import PaginatedItemPreview from "@modules/buyback/components/paginated-item-preview"
 import BuybackSearch from "@modules/buyback/components/buyback-search"
 import { Pagination } from "@modules/store/components/pagination"
-
 const ITEM_LIMIT = 18
 
 export default async function PaginatedItems({

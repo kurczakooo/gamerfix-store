@@ -23,12 +23,6 @@ const BuybackTemplate = ({
             DualSense, DualShock, Xbox oraz Joy-Con. Skupujemy także gry na PS5,
             PS4, Xbox oraz Nintendo. Zapoznaj się z naszą ofertą poniżej.
           </p>
-          <p>
-            Po wysyłce do nas sprzęt zostaje przetestowany oraz wyceniony, po
-            czym dzwonimy do ciebie z naszą ofertą. Jeśli zgadzamy się na
-            warunki sprzedaży wykonujemy przelew jeszcze tego samego dnia. Jeśli
-            nie - odsyłamy sprzęt do ciebie.
-          </p>
         </div>
         <Suspense fallback={<SkeletonBuybackGrid />}>
           <PaginatedItems page={pageNumber} search={search} />

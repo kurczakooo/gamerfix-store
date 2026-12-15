@@ -21,6 +21,20 @@ export type StoreBuybackItem = {
   option: StoreBuybackOption[]
 }
 
+export const retrieveBuybackItem = async (
+  handle: string
+): Promise<StoreBuybackItem | null> => {
+  return sdk.client.fetch<StoreBuybackItem | null>(
+    `/store/buyback/${encodeURIComponent(handle)}`,
+    {
+      method: "GET",
+      headers: await getAuthHeaders(),
+      next: await getCacheOptions("buyback"),
+      cache: "no-store",
+    }
+  )
+}
+
 type BuybackListQueryParams = {
   limit?: number
   q?: string
