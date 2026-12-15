@@ -64,28 +64,28 @@ const BuybackTickets = () => {
     refetchOnMount: "always",
   });
 
-  // const handleDelete = async (
-  //   id: string,
-  //   queryClient: ReturnType<typeof useQueryClient>,
-  // ) => {
-  //   try {
-  //     await sdk.client.fetch(`/admin/inquiries/${id}`, {
-  //       method: "DELETE",
-  //     });
+  const handleDelete = async (
+    id: string,
+    queryClient: ReturnType<typeof useQueryClient>,
+  ) => {
+    try {
+      await sdk.client.fetch(`/admin/buyback/buyback-tickets/${id}`, {
+        method: "DELETE",
+      });
 
-  //     toast.success("Inquiry deleted", {
-  //       description: "The inquiry has been successfully removed.",
-  //     });
+      toast.success("Ticket deleted", {
+        description: "The ticket has been successfully removed.",
+      });
 
-  //     queryClient.invalidateQueries({
-  //       queryKey: ["inquiries"],
-  //     });
-  //   } catch (error) {
-  //     toast.error("Failed to delete inquiry", {
-  //       description: "Something went wrong while deleting the inquiry.",
-  //     });
-  //   }
-  // };
+      queryClient.invalidateQueries({
+        queryKey: ["buyback-tickets"],
+      });
+    } catch (error) {
+      toast.error("Failed to delete ticket", {
+        description: "Something went wrong while deleting the ticket.",
+      });
+    }
+  };
 
   const handleClosedChange = async (id: string, closed: boolean) => {
     await sdk.client.fetch(`/admin/buyback/buyback-tickets/${id}`, {
@@ -140,28 +140,28 @@ const BuybackTickets = () => {
         />
       ),
     }),
-    // columnHelper.display({
-    //   id: "actions",
-    //   cell: ({ row }) => (
-    //     <DropdownMenu>
-    //       <DropdownMenu.Trigger asChild>
-    //         <IconButton variant="transparent">
-    //           <EllipsisHorizontal />
-    //         </IconButton>
-    //       </DropdownMenu.Trigger>
+    columnHelper.display({
+      id: "actions",
+      cell: ({ row }) => (
+        <DropdownMenu>
+          <DropdownMenu.Trigger asChild>
+            <IconButton variant="transparent">
+              <EllipsisHorizontal />
+            </IconButton>
+          </DropdownMenu.Trigger>
 
-    //       <DropdownMenu.Content align="center">
-    //         <DropdownMenu.Item
-    //           className="text-ui-fg-error"
-    //           onClick={() => handleDelete(row.original.id, queryClient)}
-    //         >
-    //           <Trash className="mr-2" />
-    //           Delete
-    //         </DropdownMenu.Item>
-    //       </DropdownMenu.Content>
-    //     </DropdownMenu>
-    //   ),
-    // }),
+          <DropdownMenu.Content align="center">
+            <DropdownMenu.Item
+              className="text-ui-fg-error"
+              onClick={() => handleDelete(row.original.id, queryClient)}
+            >
+              <Trash className="mr-2" />
+              Delete
+            </DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+      ),
+    }),
   ];
 
   const table = useDataTable({

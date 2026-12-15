@@ -202,6 +202,11 @@ export default defineMiddlewares({
     },
     {
       matcher: "/admin/buyback/buyback-tickets/:id",
+      method: "DELETE",
+      middlewares: [],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets/:id",
       method: "PATCH",
       middlewares: [validateAndTransformBody(PatchClosedBuybackTicket)],
     },
