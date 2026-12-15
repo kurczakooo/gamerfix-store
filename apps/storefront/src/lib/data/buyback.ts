@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
+import medusaError from "@lib/util/medusa-error"
 
 export type StoreBuybackOption = {
   id: string
@@ -19,6 +20,37 @@ export type StoreBuybackItem = {
   image_url: string
   active: boolean
   option: StoreBuybackOption[]
+}
+
+export type StoreBuybackTicket = {
+  name: string
+  email: string
+  phone: string | null
+  itemName: string
+  parcelNumber: string | null
+  additionalInfo: string | null
+}
+
+export const createBuybackTicket = async (ticket: StoreBuybackTicket) => {
+  const headers = {
+    ...(await getAuthHeaders()),
+  }
+
+  return sdk.client
+    .fetch("/store/buyback/ticket", {
+      method: "POST",
+      headers,
+      body: {
+        name: ticket.name,
+        email: ticket.email,
+        phone: ticket.phone || null,
+        item_name: ticket.itemName,
+        parcel_number: ticket.parcelNumber || null,
+        additional_info: ticket.additionalInfo || null,
+      },
+    })
+    .then(() => "Buyback ticket created successfully")
+    .catch(medusaError)
 }
 
 export const retrieveBuybackItem = async (

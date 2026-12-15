@@ -1,7 +1,7 @@
 "use client"
 
 import { notFound } from "next/navigation"
-import { StoreBuybackItem } from "@lib/data/buyback"
+import { createBuybackTicket, StoreBuybackItem } from "@lib/data/buyback"
 
 import BuybackItemImage from "@modules/buyback/components/buyback-item-image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -52,7 +52,7 @@ const BuybackItemTemplate = ({ item }: BuybackItemTemplateProps) => {
     setMessage(null)
     setSuccess(true)
 
-    const result = 1 //await sendInquiry(formData)
+    const result = await createBuybackTicket(formData)
 
     if (result) {
       setSuccess(true)
@@ -180,6 +180,8 @@ const BuybackItemTemplate = ({ item }: BuybackItemTemplateProps) => {
                 <p className="mb-2">lub</p>
                 <p>Paczkomata InPost o numerze PCI01M</p>
                 <p>ul. Kieleckiej 34, 26-015 Pierzchnica</p>
+                <p className="mt-4">{contactInfo.email}</p>
+                <p>{contactInfo.phone}</p>
               </div>
             </div>
           </div>
