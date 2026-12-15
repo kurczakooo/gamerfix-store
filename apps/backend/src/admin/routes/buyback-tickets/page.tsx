@@ -18,10 +18,9 @@ import { useMemo, useState } from "react";
 
 type BuybackTicket = {
   id: string;
-  handled: boolean;
   name: string;
   email: string;
-  phone: string;
+  phone: string | null;
   item_name: string;
   parcel_number: string | null;
   additional_info: string | null;

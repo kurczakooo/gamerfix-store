@@ -12,7 +12,7 @@ export const BuybackTicket = model
     admin_notes: model.text().nullable(),
     offer: model.number().searchable().nullable(),
     final_payment: model.number().searchable().nullable(),
-    closed: model.boolean(),
+    closed: model.boolean().default(false),
   })
   .checks([
     {

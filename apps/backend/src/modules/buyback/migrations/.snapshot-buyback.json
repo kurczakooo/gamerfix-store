@@ -579,7 +579,7 @@
           "length": null,
           "precision": null,
           "scale": null,
-          "default": null,
+          "default": "false",
           "comment": null,
           "enumItems": [],
           "mappedType": "boolean"
