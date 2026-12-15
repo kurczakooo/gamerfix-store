@@ -21,6 +21,7 @@ import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 export const GetInquiriesSchema = createFindParams();
 export const GetTodosSchema = createFindParams();
 export const GetBuybackItemsSchema = createFindParams();
+export const GetBuybackTicketsSchema = createFindParams();
 
 export default defineMiddlewares({
   routes: [
@@ -171,6 +172,29 @@ export default defineMiddlewares({
       matcher: "/admin/buyback/buyback-item/search",
       method: "GET",
       middlewares: [],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets",
+      method: "GET",
+      middlewares: [
+        validateAndTransformQuery(GetBuybackTicketsSchema, {
+          defaults: [
+            "id",
+            "name",
+            "email",
+            "phone",
+            "item_name",
+            "parcel_number",
+            "additional_info",
+            "admin_notes",
+            "offer",
+            "final_payment",
+            "closed",
+            "created_at",
+          ],
+          isList: true,
+        }),
+      ],
     },
     {
       matcher: "/store/buyback",
