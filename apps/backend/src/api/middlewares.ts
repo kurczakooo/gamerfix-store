@@ -197,5 +197,23 @@ export default defineMiddlewares({
       method: "GET",
       middlewares: [],
     },
+    {
+      matcher: "/store/buyback/:handle",
+      method: "GET",
+      middlewares: [
+        validateAndTransformQuery(GetBuybackItemsSchema, {
+          defaults: [
+            "id",
+            "name",
+            "handle",
+            "description",
+            "image_url",
+            "active",
+            "option.*",
+          ],
+          isList: false,
+        }),
+      ],
+    },
   ],
 });
