@@ -4,7 +4,7 @@ import { useState } from "react"
 import { SubmitButton } from "../../../checkout/components/submit-button"
 import { sendInquiry } from "@lib/data/contact-inquiry"
 import ErrorMessage from "@modules/checkout/components/error-message"
-import Inquiry from "@modules/subpages/components/inquiry"
+import Inquiry from "@modules/contact/components/inquiry"
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
