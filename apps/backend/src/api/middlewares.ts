@@ -22,6 +22,7 @@ import {
   PatchBuybackTicket,
 } from "./admin/buyback/buyback-tickets/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
+import { PostCustomerRegistration } from "./auth/validators";
 
 export const GetInquiriesSchema = createFindParams();
 export const GetTodosSchema = createFindParams();
@@ -30,6 +31,12 @@ export const GetBuybackTicketsSchema = createFindParams();
 
 export default defineMiddlewares({
   routes: [
+    {
+      matcher: "/auth/customer/emailpass/register",
+      method: "POST",
+      middlewares: [validateAndTransformBody(PostCustomerRegistration)],
+    },
+
     // CART FEE
     {
       matcher: "/store/cart-fee",

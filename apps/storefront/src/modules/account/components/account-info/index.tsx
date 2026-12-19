@@ -14,6 +14,7 @@ type AccountInfoProps = {
   clearState: () => void
   children?: React.ReactNode
   "data-testid"?: string
+  disabled: boolean
 }
 
 const AccountInfo = ({
@@ -25,6 +26,7 @@ const AccountInfo = ({
   errorMessage = "Wystąpił błąd, spróbuj ponownie.",
   children,
   "data-testid": dataTestid,
+  disabled,
 }: AccountInfoProps) => {
   const { state, close, toggle } = useToggleState()
 
@@ -59,18 +61,20 @@ const AccountInfo = ({
             )}
           </div>
         </div>
-        <div>
-          <Button
-            variant="secondary"
-            className="w-[100px] min-h-[25px] py-1"
-            onClick={handleToggle}
-            type={state ? "reset" : "button"}
-            data-testid="edit-button"
-            data-active={state}
-          >
-            {state ? "Anuluj" : "Edytuj"}
-          </Button>
-        </div>
+        {!disabled ? (
+          <div>
+            <Button
+              variant="secondary"
+              className="w-[100px] min-h-[25px] py-1"
+              onClick={handleToggle}
+              type={state ? "reset" : "button"}
+              data-testid="edit-button"
+              data-active={state}
+            >
+              {state ? "Anuluj" : "Edytuj"}
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       {/* Success state */}

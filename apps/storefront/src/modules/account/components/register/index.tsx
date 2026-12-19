@@ -75,8 +75,18 @@ const Register = ({ setCurrentView }: Props) => {
             required
             type="password"
             autoComplete="new-password"
+            minLength={8}
+            pattern={"(?=[\\s\\S]*\\p{Lu})(?=[\\s\\S]*[0-9])[\\s\\S]*"}
+            aria-describedby="register-password-requirements"
             data-testid="password-input"
           />
+          <p
+            id="register-password-requirements"
+            className="text-ui-fg-subtle text-small-regular"
+          >
+            Hasło musi mieć co najmniej 8 znaków, zawierać cyfrę i wielką
+            literę.
+          </p>
         </div>
         <ErrorMessage
           error={message?.state === "error" ? message.error : null}
