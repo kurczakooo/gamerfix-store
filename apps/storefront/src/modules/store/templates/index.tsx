@@ -27,7 +27,7 @@ const StoreTemplate = ({
   collectionId?: string
 }) => {
   const pageNumber = page ? parseInt(page) : 1
-  const sort = sortBy || "created_at"
+  const sort = sortBy || "popularity_desc"
 
   const rootCategories = categories.filter(
     (category) => !category.parent_category

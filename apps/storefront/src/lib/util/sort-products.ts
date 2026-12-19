@@ -38,9 +38,15 @@ export function sortProducts(
     })
   }
 
-  if (sortBy === "created_at") {
+  if (sortBy === "created_at" || sortBy === "popularity_desc") {
     sortedProducts.sort((a, b) => {
+      const flag = sortBy === "created_at" ? "new" : "bestseller"
+      const flaggedFirst =
+        Number(b.metadata?.[flag] === true) -
+        Number(a.metadata?.[flag] === true)
+
       return (
+        flaggedFirst ||
         new Date(b.created_at!).getTime() - new Date(a.created_at!).getTime()
       )
     })

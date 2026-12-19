@@ -21,7 +21,7 @@ export default function CollectionTemplate({
   optionValueIds?: OptionValueIds
 }) {
   const pageNumber = page ? parseInt(page) : 1
-  const sort = sortBy || "created_at"
+  const sort = sortBy || "popularity_desc"
 
   return (
     <div className="flex flex-col small:flex-row small:items-start py-6 content-container">

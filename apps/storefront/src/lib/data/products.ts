@@ -93,13 +93,13 @@ export const listProducts = async ({
 }
 
 /**
- * This will fetch 100 products to the Next.js cache and sort them based on the sortBy parameter.
- * It will then return the paginated products based on the page and limit parameters.
+ * Fetch products, sort them, and return the requested page.
+ * Flag-based sorts fetch every page to prioritize all flagged products.
  */
 export const listProductsWithSort = async ({
   page = 0,
   queryParams,
-  sortBy = "created_at",
+  sortBy = "popularity_desc",
   countryCode,
   optionValueIds,
 }: {
@@ -118,17 +118,26 @@ export const listProductsWithSort = async ({
     new Set((optionValueIds || []).filter(Boolean))
   )
 
-  const {
-    response: { products },
-  } = await listProducts({
-    pageParam: 0,
-    queryParams: {
-      ...queryParams,
-      ...(optionFilters.length ? { option_value_id: optionFilters } : {}),
-      limit: 100,
-    },
-    countryCode,
-  })
+  const products: HttpTypes.StoreProduct[] = []
+  let nextProductPage: number | null = 1
+
+  while (nextProductPage !== null) {
+    const result = await listProducts({
+      pageParam: nextProductPage,
+      queryParams: {
+        ...queryParams,
+        ...(optionFilters.length ? { option_value_id: optionFilters } : {}),
+        limit: 100,
+      },
+      countryCode,
+    })
+
+    products.push(...result.response.products)
+    nextProductPage =
+      sortBy === "created_at" || sortBy === "popularity_desc"
+        ? result.nextPage
+        : null
+  }
 
   const sortedProducts = sortProducts(products, sortBy)
 
