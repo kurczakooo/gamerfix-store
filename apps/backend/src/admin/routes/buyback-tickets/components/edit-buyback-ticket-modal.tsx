@@ -7,12 +7,7 @@ import {
   Text,
   Textarea,
 } from "@medusajs/ui";
-import {
-  useEffect,
-  useState,
-  type ChangeEvent,
-  type FormEvent,
-} from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 
 export type BuybackTicketDetails = {
   id: string;
@@ -84,6 +79,12 @@ const EditBuybackTicketModal = ({
       if (onSave) {
         await onSave({
           id: ticket.id,
+          name,
+          email,
+          phone: phone || null,
+          item_name: itemName,
+          parcel_number: parcelNumber || null,
+          additional_info: additionalInfo || null,
           offer: offer ? Number(offer) : null,
           final_payment: payedToCustomer ? Number(payedToCustomer) : null,
           admin_notes: adminNotes || null,
@@ -116,7 +117,11 @@ const EditBuybackTicketModal = ({
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col space-y-2">
-                      <Label htmlFor="edit-ticket-name" size="small" weight="plus">
+                      <Label
+                        htmlFor="edit-ticket-name"
+                        size="small"
+                        weight="plus"
+                      >
                         Name
                       </Label>
                       <Input
@@ -128,7 +133,11 @@ const EditBuybackTicketModal = ({
                     </div>
 
                     <div className="flex flex-col space-y-2">
-                      <Label htmlFor="edit-ticket-email" size="small" weight="plus">
+                      <Label
+                        htmlFor="edit-ticket-email"
+                        size="small"
+                        weight="plus"
+                      >
                         Email
                       </Label>
                       <Input
@@ -142,7 +151,11 @@ const EditBuybackTicketModal = ({
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col space-y-2">
-                      <Label htmlFor="edit-ticket-phone" size="small" weight="plus">
+                      <Label
+                        htmlFor="edit-ticket-phone"
+                        size="small"
+                        weight="plus"
+                      >
                         Phone
                       </Label>
                       <Input
@@ -164,14 +177,20 @@ const EditBuybackTicketModal = ({
                       <Input
                         id="edit-ticket-parcel-number"
                         value={parcelNumber}
-                        onChange={(event) => setParcelNumber(event.target.value)}
+                        onChange={(event) =>
+                          setParcelNumber(event.target.value)
+                        }
                         maxLength={50}
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col space-y-2">
-                    <Label htmlFor="edit-ticket-item" size="small" weight="plus">
+                    <Label
+                      htmlFor="edit-ticket-item"
+                      size="small"
+                      weight="plus"
+                    >
                       Item
                     </Label>
                     <Input
@@ -193,7 +212,9 @@ const EditBuybackTicketModal = ({
                     <Textarea
                       id="edit-ticket-additional-info"
                       value={additionalInfo}
-                      onChange={(event) => setAdditionalInfo(event.target.value)}
+                      onChange={(event) =>
+                        setAdditionalInfo(event.target.value)
+                      }
                       maxLength={2048}
                       rows={6}
                     />
@@ -228,7 +249,11 @@ const EditBuybackTicketModal = ({
 
                   <div className="grid grid-cols-3 gap-4 items-end">
                     <div className="flex flex-col space-y-2">
-                      <Label htmlFor="edit-ticket-offer" size="small" weight="plus">
+                      <Label
+                        htmlFor="edit-ticket-offer"
+                        size="small"
+                        weight="plus"
+                      >
                         Our Offer
                       </Label>
                       <Input
@@ -254,7 +279,9 @@ const EditBuybackTicketModal = ({
                         id="edit-ticket-payed-to-customer"
                         type="number"
                         value={payedToCustomer}
-                        onChange={(event) => setPayedToCustomer(event.target.value)}
+                        onChange={(event) =>
+                          setPayedToCustomer(event.target.value)
+                        }
                         min="0"
                         step="0.01"
                         placeholder="0"
@@ -265,7 +292,9 @@ const EditBuybackTicketModal = ({
                       <Checkbox
                         id="edit-ticket-closed"
                         checked={closed}
-                        onCheckedChange={(checked) => setClosed(checked === true)}
+                        onCheckedChange={(checked) =>
+                          setClosed(checked === true)
+                        }
                       />
                       <Label htmlFor="edit-ticket-closed">Closed</Label>
                     </div>

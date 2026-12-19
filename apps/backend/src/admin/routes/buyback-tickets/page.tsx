@@ -111,6 +111,42 @@ const BuybackTickets = () => {
     });
   };
 
+  const handleSaveTicket = async (ticketData: Partial<BuybackTicket>) => {
+    try {
+      await sdk.client.fetch(
+        `/admin/buyback/buyback-tickets/${ticketData.id}/edit`,
+        {
+          method: "PATCH",
+          body: {
+            name: ticketData.name,
+            email: ticketData.email,
+            phone: ticketData.phone,
+            item_name: ticketData.item_name,
+            parcel_number: ticketData.parcel_number,
+            additional_info: ticketData.additional_info,
+            offer: ticketData.offer,
+            final_payment: ticketData.final_payment,
+            admin_notes: ticketData.admin_notes,
+            closed: ticketData.closed,
+          },
+        },
+      );
+
+      toast.success("Ticket updated", {
+        description: "The ticket has been successfully updated.",
+      });
+
+      setIsEditModalOpen(false);
+      queryClient.invalidateQueries({
+        queryKey: ["buyback-tickets"],
+      });
+    } catch (error) {
+      toast.error("Failed to update ticket", {
+        description: "Something went wrong while updating the ticket.",
+      });
+    }
+  };
+
   const columns = [
     columnHelper.accessor("created_at", {
       header: "Date",
@@ -136,9 +172,11 @@ const BuybackTickets = () => {
     }),
     columnHelper.accessor("offer", {
       header: "Our offer",
+      cell: ({ getValue }) => (getValue() ? `${getValue()} zł` : ""),
     }),
     columnHelper.accessor("final_payment", {
       header: "Payed to the customer",
+      cell: ({ getValue }) => (getValue() ? `${getValue()} zł` : ""),
     }),
     columnHelper.accessor("closed", {
       header: "Closed",
@@ -206,6 +244,7 @@ const BuybackTickets = () => {
         open={isEditModalOpen}
         onOpenChange={setIsEditModalOpen}
         ticket={selectedTicket}
+        onSave={handleSaveTicket}
       />
     </Container>
   );
