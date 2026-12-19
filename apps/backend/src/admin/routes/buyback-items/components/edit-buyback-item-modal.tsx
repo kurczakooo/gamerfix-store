@@ -441,8 +441,8 @@ const EditBuybackItemModal = ({
                             disabled
                           />
                         </div>
-                        <div className="flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-2">
+                        <div className="flex items-end justify-end">
+                          {/* <div className="flex items-center gap-2">
                             <Checkbox
                               id={`edit-option-active-${option.id}`}
                               defaultChecked={option.active}
@@ -451,7 +451,7 @@ const EditBuybackItemModal = ({
                             <Label htmlFor={`edit-option-active-${option.id}`}>
                               Active
                             </Label>
-                          </div>
+                          </div> */}
                           <Button
                             type="button"
                             variant="danger"
@@ -560,9 +560,10 @@ const EditBuybackItemModal = ({
                           buy_price: Number(event.target.value),
                         })
                       }
+                      placeholder="0.00"
                     />
                   </div>
-                  <div className="flex items-center gap-3">
+                  {/* <div className="flex items-center gap-3">
                     <Checkbox
                       id="new-option-active"
                       checked={newOption.active}
@@ -574,7 +575,7 @@ const EditBuybackItemModal = ({
                       }
                     />
                     <Label htmlFor="new-option-active">Active</Label>
-                  </div>
+                  </div> */}
                 </Drawer.Body>
                 <Drawer.Footer>
                   <Button

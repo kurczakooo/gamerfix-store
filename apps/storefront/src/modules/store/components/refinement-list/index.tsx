@@ -72,12 +72,12 @@ const RefinementList = ({
         setQueryParams={setQueryParams}
         data-testid={dataTestId}
       />
-      {!service && !hideOptionsPicker && (
+      {/* {!service && !hideOptionsPicker && (
         <OptionsPicker
           selectedValueIds={selectedOptionValueIds}
           setOptionValueIds={setOptionValueIds}
         />
-      )}
+      )} */}
     </div>
   )
 }

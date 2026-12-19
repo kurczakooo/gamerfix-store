@@ -16,11 +16,17 @@ import {
   PostCreateBuybackItem,
 } from "./admin/buyback/buyback-item/validators";
 import { PostCreateBuybackItemOption } from "./admin/buyback/buyback-item-options/validators";
+import {
+  PatchClosedBuybackTicket,
+  PostCreateBuybackTicket,
+  PatchBuybackTicket,
+} from "./admin/buyback/buyback-tickets/validators";
 import { PostAddFeeToCartBody } from "./store/cart-fee/validators";
 
 export const GetInquiriesSchema = createFindParams();
 export const GetTodosSchema = createFindParams();
 export const GetBuybackItemsSchema = createFindParams();
+export const GetBuybackTicketsSchema = createFindParams();
 
 export default defineMiddlewares({
   routes: [
@@ -155,6 +161,7 @@ export default defineMiddlewares({
           defaults: [
             "id",
             "name",
+            "handle",
             "description",
             "image_url",
             "active",
@@ -170,6 +177,92 @@ export default defineMiddlewares({
       matcher: "/admin/buyback/buyback-item/search",
       method: "GET",
       middlewares: [],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets",
+      method: "GET",
+      middlewares: [
+        validateAndTransformQuery(GetBuybackTicketsSchema, {
+          defaults: [
+            "id",
+            "name",
+            "email",
+            "phone",
+            "item_name",
+            "parcel_number",
+            "additional_info",
+            "admin_notes",
+            "offer",
+            "final_payment",
+            "closed",
+            "created_at",
+          ],
+          isList: true,
+        }),
+      ],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets/:id",
+      method: "DELETE",
+      middlewares: [],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets/:id",
+      method: "PATCH",
+      middlewares: [validateAndTransformBody(PatchClosedBuybackTicket)],
+    },
+    {
+      matcher: "/admin/buyback/buyback-tickets/:id/edit",
+      method: "PATCH",
+      middlewares: [validateAndTransformBody(PatchBuybackTicket)],
+    },
+    {
+      matcher: "/store/buyback",
+      method: "GET",
+      middlewares: [
+        validateAndTransformQuery(GetBuybackItemsSchema, {
+          defaults: [
+            "id",
+            "name",
+            "handle",
+            "description",
+            "image_url",
+            "active",
+            "created_at",
+            "updated_at",
+            "option.*",
+          ],
+          isList: true,
+        }),
+      ],
+    },
+    {
+      matcher: "/store/buyback/search",
+      method: "GET",
+      middlewares: [],
+    },
+    {
+      matcher: "/store/buyback/:handle",
+      method: "GET",
+      middlewares: [
+        validateAndTransformQuery(GetBuybackItemsSchema, {
+          defaults: [
+            "id",
+            "name",
+            "handle",
+            "description",
+            "image_url",
+            "active",
+            "option.*",
+          ],
+          isList: false,
+        }),
+      ],
+    },
+    {
+      matcher: "/store/buyback/ticket",
+      method: "POST",
+      middlewares: [validateAndTransformBody(PostCreateBuybackTicket)],
     },
   ],
 });

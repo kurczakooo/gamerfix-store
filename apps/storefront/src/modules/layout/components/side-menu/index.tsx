@@ -149,11 +149,11 @@ const SideMenu = ({
                       </button>
                     </div>
                     <Divider className="mt-4 mb-4" />
-                    <ul className="flex flex-col flex-1 gap-6 items-start pt-6">
+                    <ul className="flex flex-col flex-1 gap-4 items-start">
                       <li>
                         <LocalizedClientLink
                           href="/repair-shop"
-                          className="text-2xl text-ui-fg-subtle hover:text-ui-fg-base"
+                          className="text-xl text-ui-fg-subtle hover:text-ui-fg-base"
                           onClick={close}
                           data-testid="repair-shop-link"
                         >
@@ -164,7 +164,7 @@ const SideMenu = ({
                         <li key={category.id}>
                           <LocalizedClientLink
                             href={`/categories/${category.handle}`}
-                            className="text-xl leading-5 ml-5 font-normal text-ui-fg-subtle hover:text-ui-fg-base"
+                            className="text-l leading-5 ml-5 font-normal text-ui-fg-subtle hover:text-ui-fg-base"
                             onClick={close}
                             data-testid={`category-link-${category.id}`}
                           >
@@ -175,7 +175,7 @@ const SideMenu = ({
                       <li>
                         <LocalizedClientLink
                           href="/store"
-                          className="text-2xl leading-10 text-ui-fg-subtle hover:text-ui-fg-base"
+                          className="text-xl leading-10 text-ui-fg-subtle hover:text-ui-fg-base"
                           onClick={close}
                           data-testid="store-link"
                         >
@@ -186,7 +186,7 @@ const SideMenu = ({
                         <li key={category.id}>
                           <LocalizedClientLink
                             href={`/categories/${category.handle}`}
-                            className="text-xl leading-5 ml-5 font-normal text-ui-fg-subtle hover:text-ui-fg-base"
+                            className="text-l leading-5 ml-5 font-normal text-ui-fg-subtle hover:text-ui-fg-base"
                             onClick={close}
                             data-testid={`category-link-${category.id}`}
                           >
@@ -196,8 +196,18 @@ const SideMenu = ({
                       ))}
                       <li>
                         <LocalizedClientLink
+                          href="/buyback"
+                          className="text-xl leading-10 text-ui-fg-subtle hover:text-ui-fg-base"
+                          onClick={close}
+                          data-testid="buyback-link"
+                        >
+                          Sprzedaj
+                        </LocalizedClientLink>
+                      </li>
+                      <li>
+                        <LocalizedClientLink
                           href="/contact"
-                          className="text-2xl leading-10 text-ui-fg-subtle hover:text-ui-fg-base"
+                          className="text-xl leading-10 text-ui-fg-subtle hover:text-ui-fg-base"
                           onClick={close}
                           data-testid="contact-link"
                         >

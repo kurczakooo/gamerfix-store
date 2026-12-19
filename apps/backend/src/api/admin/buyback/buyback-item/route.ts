@@ -3,7 +3,10 @@ import { z } from "@medusajs/framework/zod";
 import { MedusaError, Modules } from "@medusajs/framework/utils";
 import { BUYBACK_MODULE } from "../../../../modules/buyback";
 import BuybackModuleService from "../../../../modules/buyback/service";
-import { createBuybackImageFilename } from "./image-utils";
+import {
+  createBuybackImageFilename,
+  createBuybackItemHandle,
+} from "./image-utils";
 import { PostCreateBuybackItem } from "./validators";
 
 const MAX_IMAGE_SIZE_BYTES = 30 * 1024 * 1024;
@@ -62,6 +65,7 @@ export const POST = async (
   try {
     const item = await buybackService.createBuybackItems({
       ...itemData,
+      handle: createBuybackItemHandle(itemData.name),
       image_url: uploadedFile.url,
     });
     createdItemId = item.id;

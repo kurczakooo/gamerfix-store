@@ -185,7 +185,10 @@ const BuybackItems = () => {
     columnHelper.accessor("description", {
       header: "Description",
       cell: ({ getValue }) => (
-        <div className="max-w-[640px] py-2 text-wrap">{getValue()}</div>
+        <div className="max-w-[640px] py-2 text-wrap">
+          {getValue().slice(0, 100)}
+          {getValue().length > 100 ? "..." : ""}
+        </div>
       ),
     }),
     columnHelper.display({
