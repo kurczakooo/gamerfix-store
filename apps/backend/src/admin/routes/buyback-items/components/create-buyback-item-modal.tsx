@@ -459,7 +459,7 @@ const CreateBuybackItemModal = ({
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <Checkbox
+                      {/* <Checkbox
                         id={`buyback-option-active-${option.id}`}
                         checked={option.active}
                         onCheckedChange={(checked) =>
@@ -468,7 +468,7 @@ const CreateBuybackItemModal = ({
                       />
                       <Label htmlFor={`buyback-option-active-${option.id}`}>
                         Active
-                      </Label>
+                      </Label> */}
                     </div>
 
                     {options.length > 1 && (
