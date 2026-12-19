@@ -70,23 +70,26 @@ export const retrieveBuybackItem = async (
 type BuybackListQueryParams = {
   limit?: number
   q?: string
+  fields?: string
 }
 
-type BuybackItemsResponse = {
-  buyback_items: StoreBuybackItem[]
+type BuybackItemsResponse<T = StoreBuybackItem> = {
+  buyback_items: T[]
   count: number
   limit: number
   offset: number
 }
 
-export const listBuybackItems = async ({
+export const listBuybackItems = async <
+  T extends Pick<StoreBuybackItem, "handle"> = StoreBuybackItem
+>({
   pageParam = 1,
   queryParams,
 }: {
   pageParam?: number
   queryParams?: BuybackListQueryParams
 }): Promise<{
-  response: { buyback_items: StoreBuybackItem[]; count: number }
+  response: { buyback_items: T[]; count: number }
   nextPage: number | null
   queryParams?: BuybackListQueryParams
 }> => {
@@ -94,11 +97,15 @@ export const listBuybackItems = async ({
   const page = Math.max(Math.trunc(pageParam), 1)
   const offset = (page - 1) * limit
 
-  const response = await sdk.client.fetch<BuybackItemsResponse>(
+  const response = await sdk.client.fetch<BuybackItemsResponse<T>>(
     "/store/buyback",
     {
       method: "GET",
-      query: { limit, offset },
+      query: {
+        limit,
+        offset,
+        ...(queryParams?.fields && { fields: queryParams.fields }),
+      },
       headers: await getAuthHeaders(),
       next: await getCacheOptions("buyback"),
       cache: "no-store",
@@ -150,4 +157,35 @@ export const listBuybackItemsWithSearch = async ({
     nextPage: response.count > offset + limit ? page + 1 : null,
     queryParams,
   }
+}
+
+/**
+ * This will iterate over buyback pages to collect all items, used for sitemap creation
+ */
+export const listAllBuybackItems = async ({
+  pageParam = 1,
+  queryParams,
+}: {
+  pageParam?: number
+  queryParams?: {
+    fields?: string
+    limit?: number
+    [key: string]: unknown
+  }
+}) => {
+  const allItems: Array<{ handle: string }> = []
+  let nextPage: number | null = pageParam
+
+  while (nextPage) {
+    const result = await listBuybackItems<Pick<StoreBuybackItem, "handle">>({
+      pageParam,
+      queryParams,
+    })
+
+    allItems.push(...result.response.buyback_items)
+    nextPage = result.nextPage
+    pageParam = nextPage ?? 0
+  }
+
+  return allItems
 }

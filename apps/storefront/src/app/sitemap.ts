@@ -1,5 +1,6 @@
 import { listCategories } from "@lib/data/categories"
 import { listAllProducts } from "@lib/data/products"
+import { listAllBuybackItems } from "@lib/data/buyback"
 import { getRegion } from "@lib/data/regions"
 import type { MetadataRoute } from "next"
 
@@ -16,7 +17,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await listAllProducts({
     regionId: region?.id,
     queryParams: {
-      fields: "*variants.calculated_price",
+      fields: "handle",
+      limit: 100,
+    },
+  })
+
+  const buybackItems = await listAllBuybackItems({
+    queryParams: {
+      fields: "handle",
       limit: 100,
     },
   })
@@ -34,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: today,
       changeFrequency: "weekly",
       priority: 0.9,
+    })),
+    ...buybackItems.map((item) => ({
+      url: `${baseUrl}/pl/buyback/${item.handle}`,
+      lastModified: today,
+      changeFrequency: "weekly",
+      priority: 0.8,
     })),
   ]
 }
