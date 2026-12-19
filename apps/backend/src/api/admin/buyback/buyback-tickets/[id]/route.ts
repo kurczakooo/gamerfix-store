@@ -18,9 +18,7 @@ export const DELETE = async (req: MedusaRequest, res: MedusaResponse) => {
   });
 };
 
-type PatchClosedBuybackTicketType = z.infer<
-  typeof PatchClosedBuybackTicket
->;
+type PatchClosedBuybackTicketType = z.infer<typeof PatchClosedBuybackTicket>;
 
 export const PATCH = async (
   req: MedusaRequest<PatchClosedBuybackTicketType>,
