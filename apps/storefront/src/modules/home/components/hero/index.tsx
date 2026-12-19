@@ -35,7 +35,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row items-center gap-4 justify-center">
             <p
               className="text-small-semi sm:text-large-semi text-white"
-              style={{ textShadow: "0 0 10px rgba(0,0,0,0.9)" }}
+              style={{ textShadow: "0 0 15px rgba(0,0,0,0.9)" }}
             >
               Szukasz konsoli, pada, gier lub innego sprzętu?
             </p>
@@ -46,7 +46,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row items-center gap-4 justify-center">
             <p
               className="text-small-semi sm:text-large-semi text-white"
-              style={{ textShadow: "0 0 10px rgba(0,0,0,0.9)" }}
+              style={{ textShadow: "0 0 15px rgba(0,0,0,0.9)" }}
             >
               Czy twój sprzęt wymaga naprawy?
             </p>
