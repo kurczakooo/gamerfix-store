@@ -6,7 +6,6 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
     entity: "buyback_item",
     ...req.queryConfig,
     filters: {
-      ...req.queryConfig.filters,
       handle: req.params.handle,
     },
     pagination: { take: 1 },
