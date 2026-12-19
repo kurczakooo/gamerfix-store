@@ -1,5 +1,5 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk";
-import { EllipsisHorizontal, Receipt, Trash } from "@medusajs/icons";
+import { EllipsisHorizontal, Pencil, Receipt, Trash } from "@medusajs/icons";
 import {
   Container,
   Heading,
@@ -11,10 +11,12 @@ import {
   IconButton,
   toast,
   Checkbox,
+  Divider,
 } from "@medusajs/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { sdk } from "../../lib/sdk";
 import { useMemo, useState } from "react";
+import EditBuybackTicketModal from "./components/edit-buyback-ticket-modal";
 
 type BuybackTicket = {
   id: string;
@@ -47,6 +49,10 @@ const BuybackTickets = () => {
     pageSize: limit,
     pageIndex: 0,
   });
+  const [selectedTicket, setSelectedTicket] = useState<BuybackTicket | null>(
+    null,
+  );
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const offset = useMemo(() => {
     return pagination.pageIndex * limit;
@@ -85,6 +91,11 @@ const BuybackTickets = () => {
         description: "Something went wrong while deleting the ticket.",
       });
     }
+  };
+
+  const handleEdit = (ticket: BuybackTicket) => {
+    setSelectedTicket(ticket);
+    setIsEditModalOpen(true);
   };
 
   const handleClosedChange = async (id: string, closed: boolean) => {
@@ -151,6 +162,11 @@ const BuybackTickets = () => {
           </DropdownMenu.Trigger>
 
           <DropdownMenu.Content align="center">
+            <DropdownMenu.Item onClick={() => handleEdit(row.original)}>
+              <Pencil className="mr-2" />
+              Edit
+            </DropdownMenu.Item>
+            <Divider />
             <DropdownMenu.Item
               className="text-ui-fg-error"
               onClick={() => handleDelete(row.original.id, queryClient)}
@@ -185,6 +201,12 @@ const BuybackTickets = () => {
         <DataTable.Table />
         <DataTable.Pagination />
       </DataTable>
+
+      <EditBuybackTicketModal
+        open={isEditModalOpen}
+        onOpenChange={setIsEditModalOpen}
+        ticket={selectedTicket}
+      />
     </Container>
   );
 };
