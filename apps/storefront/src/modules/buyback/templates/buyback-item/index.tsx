@@ -117,7 +117,9 @@ const BuybackItemTemplate = ({ item }: BuybackItemTemplateProps) => {
                     Opcje skupu - ceny poglądowe
                   </h2>
                   <ul className="flex flex-col gap-3">
-                    {item.option.map((option) => (
+                    {[...item.option]
+                      .sort((a, b) => (b.buy_price || 0) - (a.buy_price || 0))
+                      .map((option) => (
                       <li
                         key={option.id}
                         className="flex flex-col gap-1 rounded-large border border-ui-border-base p-4 shadow-elevation-card-rest transition-shadow duration-150 hover:shadow-elevation-card-hover"
