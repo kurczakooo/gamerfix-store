@@ -50,6 +50,7 @@ const BuybackTicketForm = ({ formData, onChange }: BuybackTicketFormProps) => {
           autoComplete="tel"
           value={formData.phone}
           onChange={onChange}
+          required
           data-testid="inquiry-phone-input"
         />
       </div>
