@@ -24,6 +24,7 @@ export default async function PaginatedItems({
   })
 
   const totalPages = Math.ceil(count / ITEM_LIMIT)
+  const activeItems = buyback_items.filter((item) => item.active)
 
   return (
     <>
@@ -34,7 +35,7 @@ export default async function PaginatedItems({
         className="grid grid-cols-1 w-full small:grid-cols-3 gap-x-6 gap-y-6"
         data-testid="products-list"
       >
-        {buyback_items.map((p) => {
+        {activeItems.map((p) => {
           return (
             <li key={p.id}>
               <PaginatedItemPreview item={p} />
