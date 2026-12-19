@@ -3,6 +3,21 @@ name: pr-creation
 description: "Use when asked to create a PR for changes on the current branch."
 ---
 
+# Instructions
+
+## Before Creating the PR
+
+**Review all commits on the branch** to establish a full view of all changes and understand everything that was done to the code. This ensures more accurate PR titles and descriptions:
+
+1. Use `git log` to review all commits on the branch compared to the base branch
+2. Analyze the commit messages, file changes, and patterns
+3. Understand the scope: which parts of the codebase were affected (backend, storefront, etc.)
+4. Identify the main purpose: is it a feature, fix, refactor, or multiple types?
+5. Document both the high-level changes and specific file modifications
+6. Note any dependencies, breaking changes, or important design decisions
+
+This comprehensive view helps create accurate titles and descriptions that reflect the full scope of work.
+
 ## Title Requirements
 
 **Please ensure your pull request title follows these guidelines**:
