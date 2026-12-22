@@ -13,7 +13,7 @@ type ThumbnailProps = {
   isNew: boolean
   bestSeller: boolean
   lastItems: boolean
-  smallTags?: boolean
+  smallTags?: boolean | "responsive"
   className?: string
   "data-testid"?: string
 }
@@ -26,11 +26,17 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   isNew,
   bestSeller,
   lastItems,
-  smallTags,
+  smallTags = false,
   className,
   "data-testid": dataTestid,
 }) => {
   const initialImage = thumbnail || images?.[0]?.url
+  const tagSize = smallTags
+    ? clx(
+        "px-1 py-1 font-semibold text-[6px]",
+        smallTags === "responsive" && "small:px-2 small:text-small-semi"
+      )
+    : "px-2 py-1 text-xsmall-semi sm:text-small-semi"
 
   return (
     <Container
@@ -50,43 +56,41 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
       data-testid={dataTestid}
     >
       <ImageOrPlaceholder image={initialImage} size={size} />
-      {!smallTags && (
-        <>
-          {bestSeller && (
-            <span className="absolute left-2 top-2 z-10 rounded-md bg-gray-950 px-2 py-1 text-xsmall-semi sm:text-small-semi uppercase text-white">
-              Bestseller
-            </span>
+      {bestSeller && (
+        <span
+          className={clx(
+            "absolute z-10 rounded-md bg-gray-950 uppercase text-white",
+            tagSize,
+            smallTags ? "left-1 top-1" : "left-2 top-2",
+            smallTags === "responsive" && "small:left-2 small:top-2"
           )}
-          {isNew && (
-            <span className="absolute right-2 top-2 z-10 rounded-md bg-[--fg-interactive] px-2 py-1 text-xsmall-semi sm:text-small-semi uppercase text-white">
-              Nowość
-            </span>
-          )}
-          {lastItems && (
-            <span className="absolute justify-end right-2 bottom-2 z-10 rounded-md bg-[--fg-error] px-2 py-1 text-xsmall-semi sm:text-small-semi uppercase text-white">
-              Ostatnie Sztuki
-            </span>
-          )}
-        </>
+        >
+          Bestseller
+        </span>
       )}
-      {smallTags && (
-        <>
-          {bestSeller && (
-            <span className="absolute left-1 top-1 z-10 rounded-md bg-gray-950 px-1 py-1 font-semibold text-[6px] uppercase text-white">
-              Bestseller
-            </span>
+      {isNew && (
+        <span
+          className={clx(
+            "absolute z-10 rounded-md bg-[--fg-interactive] uppercase text-white",
+            tagSize,
+            smallTags ? "right-1 top-1" : "right-2 top-2",
+            smallTags === "responsive" && "small:right-2 small:top-2"
           )}
-          {isNew && (
-            <span className="absolute right-1 top-1 z-10 rounded-md bg-[--fg-interactive] px-1 py-1 font-semibold text-[6px] uppercase text-white">
-              Nowość
-            </span>
+        >
+          Nowość
+        </span>
+      )}
+      {lastItems && (
+        <span
+          className={clx(
+            "absolute z-10 rounded-md bg-[--fg-error] uppercase text-white",
+            tagSize,
+            smallTags ? "right-1 bottom-1" : "right-2 bottom-2",
+            smallTags === "responsive" && "small:right-2 small:bottom-2"
           )}
-          {lastItems && (
-            <span className="absolute justify-end right-1 bottom-1 z-10 rounded-md bg-[--fg-error] px-1 py-1 font-semibold text-[6px] uppercase text-white">
-              Ostatnie Sztuki
-            </span>
-          )}
-        </>
+        >
+          Ostatnie Sztuki
+        </span>
       )}
     </Container>
   )

@@ -18,9 +18,13 @@ export default function SearchResult({
   })
 
   return (
-    <LocalizedClientLink href={`/products/${product.handle}`} className="group" onClick={onResultClick}>
+    <LocalizedClientLink
+      href={`/products/${product.handle}`}
+      className="group"
+      onClick={onResultClick}
+    >
       <div className="flex flex-1 shadow-elevation-card-rest rounded-large overflow-hidden group-hover:shadow-elevation-card-hover transition-shadow ease-in-out duration-150">
-        <div className="hidden small:block w-1/4 shrink-0">
+        <div className="w-1/3 small:w-1/4 shrink-0">
           <Thumbnail
             thumbnail={product.thumbnail}
             images={product.images}
@@ -40,29 +44,7 @@ export default function SearchResult({
                 ? product.metadata.lastItems
                 : false
             }
-          />
-        </div>
-        <div className="block small:hidden w-1/3 shrink-0">
-          <Thumbnail
-            thumbnail={product.thumbnail}
-            images={product.images}
-            size="square"
-            isNew={
-              product.metadata && product.metadata.new
-                ? product.metadata.new
-                : false
-            }
-            bestSeller={
-              product.metadata && product.metadata.bestseller
-                ? product.metadata.bestseller
-                : false
-            }
-            lastItems={
-              product.metadata && product.metadata.lastItems
-                ? product.metadata.lastItems
-                : false
-            }
-            smallTags={true}
+            smallTags="responsive"
           />
         </div>
         <div className="flex min-w-0 flex-1 flex-col items-end justify-between py-4 pr-4">

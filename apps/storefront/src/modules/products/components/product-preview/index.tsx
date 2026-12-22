@@ -41,6 +41,7 @@ export default async function ProductPreview({
               ? product.metadata.lastItems
               : false
           }
+          smallTags="responsive"
         />
         <div className="mt-4">
           <Text
