@@ -46,7 +46,12 @@ export default async function ProductRail({
       <ul className="grid grid-cols-2 small:grid-cols-4 gap-x-6 gap-y-6 small:gap-y-10">
         {sortedProducts.map((product) => (
           <li key={product.id}>
-            <ProductPreview product={product} region={region} isFeatured />
+            <ProductPreview
+              product={product}
+              region={region}
+              isFeatured
+              smallTags={false}
+            />
           </li>
         ))}
       </ul>

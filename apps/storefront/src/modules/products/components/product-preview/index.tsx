@@ -9,10 +9,12 @@ export default async function ProductPreview({
   product,
   isFeatured,
   region: _region,
+  smallTags,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
+  smallTags?: boolean | "responsive"
 }) {
   const { cheapestPrice } = getProductPrice({
     product,
@@ -41,7 +43,7 @@ export default async function ProductPreview({
               ? product.metadata.lastItems
               : false
           }
-          smallTags="responsive"
+          smallTags={smallTags}
         />
         <div className="mt-4">
           <Text

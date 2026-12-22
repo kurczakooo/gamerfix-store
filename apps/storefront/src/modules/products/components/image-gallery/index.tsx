@@ -38,6 +38,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
   useEffect(() => {
     if (!emblaMainApi) return
     onSelect()
+    console.log(images)
 
     emblaMainApi.on("select", onSelect).on("reInit", onSelect)
     return () => {
