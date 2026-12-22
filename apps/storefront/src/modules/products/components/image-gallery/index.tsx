@@ -13,7 +13,7 @@ type ImageGalleryProps = {
 
 const ImageGallery = ({ images }: ImageGalleryProps) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(
-    images.length > 0 ? 0 : -1
+    images.length > 0 ? 0 : 0
   )
   const [emblaMainRef, emblaMainApi] = useEmblaCarousel({ loop: true })
   const [emblaThumbsRef, emblaThumbsApi] = useEmblaCarousel({
