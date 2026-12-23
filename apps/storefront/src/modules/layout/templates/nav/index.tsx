@@ -13,6 +13,7 @@ import CartButtonTotalItems from "@modules/layout/components/cart-button/button-
 import ShopButton from "@modules/layout/components/shop-button"
 import CompanyLogo from "@modules/layout/components/company-logo/index."
 import RepairShopButton from "@modules/repair-shop-button"
+import StoreWideSearchBar from "@modules/layout/components/search-bar"
 
 export default async function Nav() {
   const [regions, locales, currentLocale] = await Promise.all([
@@ -85,6 +86,9 @@ export default async function Nav() {
                 Kontakt
               </LocalizedClientLink>
             </div>
+            <div className="hidden small:flex items-center gap-x-1 h-full">
+              <StoreWideSearchBar />
+            </div>
           </div>
           <div className="flex items-center gap-x-6 h-full text-xl font-semibold">
             <div className="hidden small:flex items-center gap-x-6 h-full">
@@ -95,6 +99,9 @@ export default async function Nav() {
               >
                 Konto
               </LocalizedClientLink>
+            </div>
+            <div className="flex small:hidden items-center gap-x-1 h-full">
+              <StoreWideSearchBar mobile />
             </div>
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <Suspense

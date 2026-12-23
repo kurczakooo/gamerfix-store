@@ -7,6 +7,7 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
     await query.graph({
       entity: "buyback_item",
       ...req.queryConfig,
+      filters: { active: true },
       pagination: {
         ...req.queryConfig.pagination,
         order: {

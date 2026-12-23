@@ -52,6 +52,7 @@ const ProfileEmail: React.FC<MyInformationProps> = ({ customer }) => {
         isError={!!state?.error}
         clearState={clearState}
         data-testid="account-email-editor"
+        disabled
       >
         <div className="grid grid-cols-1 gap-y-2">
           <Input
